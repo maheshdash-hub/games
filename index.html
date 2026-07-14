@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyGames 🕹️ Pick a game and PLAY!</title>
+<meta name="description" content="A kid-friendly arcade of homemade browser games. No downloads, no ads — just tap PLAY.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+ --navy:#0b1440;--navy2:#27357a;--cream:#fffef5;
+ --orange:#f3722c;--sun:#ffd166;--green:#8ac926;--green2:#55a630;
+ --sky:#4cc9f0;--blue:#1982c4;--pink:#f15bb5;--ink:#33415c;--muted:#577590;
+}
+html{scroll-behavior:smooth}
+body{
+ min-height:100vh;
+ background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 78%,#1c2a63 100%);
+ font-family:'Comic Sans MS','Chalkboard SE','Comic Neue',cursive,sans-serif;
+ color:var(--cream);
+ overflow-x:hidden;
+ padding-bottom:150px; /* room for the road */
+}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:12px}
+
+/* ---------- twinkling sky ---------- */
+.star{position:fixed;color:#fff;opacity:.8;animation:tw 2.6s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:.9;transform:scale(1.15)}}
+
+/* ---------- header ---------- */
+header{position:relative;z-index:2;text-align:center;padding:52px 16px 10px}
+.logo{
+ font-size:clamp(44px,9vw,86px);color:var(--orange);letter-spacing:2px;line-height:1.02;
+ text-shadow:4px 4px 0 var(--sun),8px 8px 0 rgba(0,0,0,.22);
+}
+.logo .joy{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.tag{margin-top:14px;font-weight:bold;font-size:clamp(15px,2.6vw,20px);color:#dfe7ff}
+.tag b{color:var(--sun)}
+
+/* ---------- tiles ---------- */
+main{position:relative;z-index:2;max-width:1020px;margin:34px auto 0;padding:0 18px;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:26px}
+.tile{
+ background:var(--cream);border-radius:28px;overflow:hidden;color:var(--ink);
+ box-shadow:0 12px 0 rgba(0,0,0,.28);
+ display:flex;flex-direction:column;
+ transition:transform .18s cubic-bezier(.34,1.56,.64,1);
+}
+.tile.live:hover{transform:translateY(-7px) rotate(-.6deg)}
+.art{position:relative;height:158px;overflow:hidden}
+.art .hill{position:absolute;bottom:26px;left:-12%;width:124%;height:64px;background:var(--green);border-radius:50% 50% 0 0}
+.art .tarmac{position:absolute;bottom:0;left:0;right:0;height:30px;background:#3a3d45;
+ background-image:linear-gradient(90deg,#f8f9fa 0 32px,transparent 32px 78px);background-size:78px 5px;background-position:0 55%;background-repeat:repeat-x}
+.art .cast{position:absolute;bottom:12px;left:0;right:0;font-size:40px;line-height:1;white-space:nowrap;text-shadow:0 4px 0 rgba(0,0,0,.15)}
+.art .cast .chaser{display:inline-block;animation:chomp 1s ease-in-out infinite}
+@keyframes chomp{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px) rotate(-6deg)}}
+.art.robo{background:linear-gradient(180deg,#6ec6ff,#e3f7ff)}
+.art .sun{position:absolute;top:14px;right:18px;font-size:34px;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art.soon{background:linear-gradient(180deg,#3b4470,#59629b);display:flex;align-items:center;justify-content:center;font-size:56px}
+.body{padding:18px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h2{color:var(--orange);font-size:24px;text-shadow:2px 2px 0 rgba(255,209,102,.7)}
+.tile.soon-tile .body h2{color:#7c86b8;text-shadow:none}
+.body p{font-size:14.5px;font-weight:bold;color:var(--muted);line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#edf2f4;border:2px solid #ced4da;border-bottom-width:4px;border-radius:11px;
+ padding:4px 9px;font-size:11.5px;font-weight:bold;color:#495057}
+.play{
+ margin-top:auto;display:block;text-align:center;text-decoration:none;
+ font-size:21px;font-weight:bold;color:#fff;
+ background:linear-gradient(var(--sun),var(--orange));border-radius:18px;
+ padding:12px 10px;box-shadow:0 6px 0 #b35a1f;
+}
+.play:active{transform:translateY(4px);box-shadow:0 2px 0 #b35a1f}
+.play.locked{background:linear-gradient(#adb5bd,#868e96);box-shadow:0 6px 0 #495057;cursor:not-allowed;font-size:17px}
+.badge-new{position:absolute;top:12px;left:-34px;transform:rotate(-35deg);background:var(--pink);color:#fff;
+ font-size:12px;font-weight:bold;letter-spacing:2px;padding:5px 40px;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+
+/* ---------- the road (signature) ---------- */
+.road{position:fixed;left:0;right:0;bottom:0;height:96px;background:#3a3d45;z-index:1;
+ border-top:6px solid #565a66;box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+.road .lane{position:absolute;top:46px;left:0;width:200%;height:9px;
+ background-image:linear-gradient(90deg,#f8f9fa 0 64px,transparent 64px 140px);
+ background-size:140px 9px;background-repeat:repeat-x;
+ animation:drive 1.1s linear infinite}
+@keyframes drive{to{transform:translateX(-140px)}}
+.road .robot{position:absolute;bottom:22px;left:8%;font-size:52px;line-height:1;
+ animation:cruise 9s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(0,0,0,.3))}
+.road .robot .puff{font-size:26px;vertical-align:12px}
+@keyframes cruise{0%,100%{transform:translateX(0) translateY(0)}25%{transform:translateX(28vw) translateY(-3px)}50%{transform:translateX(58vw) translateY(0)}75%{transform:translateX(30vw) translateY(-3px)}}
+
+footer{position:relative;z-index:2;text-align:center;margin:44px 0 26px;font-size:12.5px;font-weight:bold;color:#8ea0d8}
+
+@media (prefers-reduced-motion: reduce){
+ .star,.logo .joy,.art .sun,.art .cast .chaser,.road .lane,.road .robot{animation:none}
+}
+@media (max-width:420px){
+ header{padding-top:38px}
+ main{gap:20px}
+}
+</style>
+</head>
+<body>
+
+<!-- twinkling stars -->
+<span class="star" style="top:8%;left:6%;font-size:14px">✦</span>
+<span class="star" style="top:14%;left:88%;font-size:18px;animation-delay:.4s">✦</span>
+<span class="star" style="top:26%;left:16%;font-size:11px;animation-delay:.9s">✦</span>
+<span class="star" style="top:6%;left:52%;font-size:13px;animation-delay:1.3s">✦</span>
+<span class="star" style="top:31%;left:72%;font-size:15px;animation-delay:.6s">✦</span>
+<span class="star" style="top:19%;left:36%;font-size:10px;animation-delay:1.7s">✦</span>
+<span class="star" style="top:38%;left:92%;font-size:12px;animation-delay:2s">✦</span>
+<span class="star" style="top:42%;left:4%;font-size:16px;animation-delay:1.1s">✦</span>
+
+<header>
+ <h1 class="logo"><span class="joy">🕹️</span> MY GAMES</h1>
+ <p class="tag">Pick a game and <b>PLAY!</b> · No downloads · Works on tablets 📱</p>
+</header>
+
+<main>
+ <!-- ================= ROBO CHOMP ================= -->
+ <article class="tile live">
+  <div class="art robo">
+   <span class="badge-new">NEW!</span>
+   <span class="sun">☀️</span>
+   <div class="hill"></div>
+   <div class="tarmac"></div>
+   <div class="cast">&nbsp;&nbsp;<span class="chaser">🤖</span>💨&nbsp;&nbsp;&nbsp;🚗&nbsp;&nbsp;🚙</div>
+  </div>
+  <div class="body">
+   <h2>Robo Chomp! 🤖🚗</h2>
+   <p>Munch the little cars, jump the BIG ones! Chase golden cars, grab star power, and outrun the Chief across 3 worlds.</p>
+   <div class="chips">
+    <span class="chip">🗺️ 15 levels · 3 worlds</span>
+    <span class="chip">⭐ 45 stars to earn</span>
+    <span class="chip">🎮 2 buttons only</span>
+    <span class="chip">💾 Saves your progress</span>
+   </div>
+   <a class="play" href="games/robo-chomp/">▶ PLAY!</a>
+  </div>
+ </article>
+
+ <!-- ================= COMING SOON ================= -->
+ <article class="tile soon-tile">
+  <div class="art soon">🚀❓</div>
+  <div class="body">
+   <h2>Mystery Game #2</h2>
+   <p>Something zoomy is cooking in the game kitchen... check back soon!</p>
+   <div class="chips"><span class="chip">🔧 In the workshop</span></div>
+   <a class="play locked" href="#" onclick="return false" aria-disabled="true">🔒 COMING SOON</a>
+  </div>
+ </article>
+
+ <article class="tile soon-tile">
+  <div class="art soon">🐙❓</div>
+  <div class="body">
+   <h2>Mystery Game #3</h2>
+   <p>Shhh... it's a secret! A brand-new adventure is on the way.</p>
+   <div class="chips"><span class="chip">✏️ Being drawn</span></div>
+   <a class="play locked" href="#" onclick="return false" aria-disabled="true">🔒 COMING SOON</a>
+  </div>
+ </article>
+</main>
+
+<footer>Made with ❤️ at home · MyGames arcade</footer>
+
+<!-- signature: the flagship robot cruises across the bottom of the arcade -->
+<div class="road" aria-hidden="true">
+ <div class="lane"></div>
+ <div class="robot"><span class="puff">💨</span>🤖</div>
+</div>
+
+</body>
+</html>
