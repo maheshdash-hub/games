@@ -1,0 +1,15 @@
+{
+  "id": "/games/myra-flessenmonster",
+  "name": "Myra en het Flessenmonster",
+  "short_name": "Myra",
+  "start_url": "/games/myra-flessenmonster?app=1",
+  "scope": "/games/myra-flessenmonster",
+  "display": "standalone",
+  "background_color": "#201432",
+  "theme_color": "#201432",
+  "icons": [
+    { "src": "/games/myra-flessenmonster/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/games/myra-flessenmonster/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/games/myra-flessenmonster/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

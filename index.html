@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MyGames 🕹️ Pick a game and PLAY!</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0b1440">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyGames">
 <meta name="description" content="A kid-friendly arcade of homemade browser games. No downloads, no ads — just tap PLAY.">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -154,11 +161,11 @@ footer{position:relative;z-index:2;text-align:center;margin:44px 0 26px;font-siz
   </div>
   <div class="body">
    <h2>Myra en het Flessenmonster 🫧👾</h2>
-   <p>Run with Myra! Dash through the wind, jump the water, and catch the bottle monsters in a bubble.</p>
+   <p>Run, drive, fly, swim and sail with Myra! Climb for stars and catch the bottle monsters and Bibi’s dream monsters in a bubble.</p>
    <div class="chips">
-    <span class="chip">🗺️ 5 adventures</span>
+    <span class="chip">🗺️ 15 adventures</span>
     <span class="chip">🐉 Fly on a dragon</span>
-    <span class="chip">🎮 3 buttons only</span>
+    <span class="chip">🧗 Climbing frames</span>
     <span class="chip">🌍 Nederlands · English</span>
    </div>
    <a class="play" href="games/myra-flessenmonster/">▶ PLAY!</a>
@@ -186,5 +193,8 @@ footer{position:relative;z-index:2;text-align:center;margin:44px 0 26px;font-siz
  <div class="robot"><span class="puff">💨</span>🤖</div>
 </div>
 
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script>
 </body>
 </html>

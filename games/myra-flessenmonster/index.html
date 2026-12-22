@@ -1,4 +1,7 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201432"><title>Myra en het Flessenmonster</title>
+<!doctype html><html lang="nl" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="google" content="notranslate"><meta name="theme-color" content="#201432">
+<link rel="manifest" href="/games/myra-flessenmonster/manifest.webmanifest"><link rel="icon" href="/games/myra-flessenmonster/icons/icon-192.png"><link rel="apple-touch-icon" href="/games/myra-flessenmonster/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Myra">
+<style>.home-link{display:inline-block;margin-top:.5rem;padding:.6rem .9rem;color:#ffd0ea;font-size:.9rem}</style><title>Myra en het Flessenmonster</title>
 <style>
 *{box-sizing:border-box}html{background:#211334;color-scheme:dark}body{margin:0;color:#fff4fb;font:600 1rem/1.35 system-ui,sans-serif;background:radial-gradient(ellipse at 42% 0%,#50347b 0%,#25163d 48%,#171125 100%);min-height:100svh}button{font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px;border:0;border-radius:.85rem;padding:.53rem .75rem;color:#291c43;background:#ebd9ff}button:focus-visible{outline:3px dashed #fff;outline-offset:3px}button[hidden],[hidden]{display:none!important}.shell{width:min(100%,64rem);margin:auto;padding:clamp(.65rem,2.4vw,1.4rem)}header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}.brand{color:#ffd0ea;letter-spacing:.13em;font-weight:900;font-size:.81rem}header div{display:flex;gap:.4rem;flex-wrap:wrap}header button,header select{font-size:.82rem}header select{min-height:44px;background:#ffe4a9;color:#291c43;border:0;border-radius:.85rem;padding:.45rem;font-weight:800;max-width:7rem}h1{font-size:clamp(1.45rem,5vw,2.85rem);line-height:1.04;margin:.48rem 0 .6rem;font-weight:950;letter-spacing:-.04em}.hud{display:flex;gap:.53rem;align-items:center;justify-content:space-between;color:#efdefa;font-size:.9rem}.bar{height:.54rem;background:#3e2e57;border-radius:20px;overflow:hidden;flex:1}.bar div{height:100%;width:0;background:#98edc8;border-radius:20px}.scene{position:relative;margin-top:.48rem;background:#473565;border:2px solid #aa81d5;border-radius:1.1rem;overflow:hidden;box-shadow:0 10px 24px #10091d88;isolation:isolate}canvas{display:block;width:100%;height:auto;aspect-ratio:3/1.55}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(115deg,#231637a8,#231637e8);padding:.6rem;overflow:auto;text-align:center}.card{width:min(100%,29rem);padding:clamp(.6rem,3vw,1.25rem);background:#281b42ee;border:1px solid #a87cd7;border-radius:1rem;box-shadow:0 9px 28px #1a1439aa}.card h2{margin:.1rem 0;font-size:clamp(1.2rem,4vw,1.95rem)}.card p{margin:.2rem 0 .6rem;font-size:clamp(.85rem,2.6vw,1rem)}.card button{background:#ffe37e;font-weight:950}.card button+button{background:#ebd9ff;margin-left:.25rem}.stages{display:flex;justify-content:center;gap:.35rem;margin-top:.45rem}.stages button{padding:.35rem .5rem;margin:0!important;font-size:1.05rem;background:#503761;color:#fff}.stages button:disabled{opacity:.42;cursor:default}.prompt{min-height:3.3rem;display:grid;place-content:center;text-align:center;margin:0;padding:.28rem .3rem;font-size:clamp(1.04rem,4vw,1.55rem);font-weight:900}.controls{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.controls button{min-height:64px;font-size:clamp(1.15rem,4.6vw,1.65rem);font-weight:950;box-shadow:inset 0 2px #ffffff90,0 5px #140b29}.jump{background:linear-gradient(#fff0aa,#ffbf54)}.bubble{background:linear-gradient(#c9ffed,#79e3d3)}.controls button.ready{outline:3px solid #fff4e0;outline-offset:2px;box-shadow:0 0 16px #fff3a270}.controls small{display:block;font-size:.73rem;font-weight:750}.controls button:disabled{opacity:.67;cursor:default}.foot{text-align:center;margin:.65rem 0 0;color:#e3c9f8;font-size:.83rem}@media(pointer:coarse){.controls small{display:none}}@media(max-height:500px) and (orientation:landscape){.shell{width:min(100%,44rem);padding:.35rem}.brand,h1,.foot{display:none}canvas{max-height:58svh;object-fit:contain}.prompt{min-height:1.9rem}.controls button{min-height:44px}.card{padding:.45rem}.card p{margin:.1rem 0}.stages{margin-top:.2rem}}
 
@@ -11,16 +14,85 @@ header select{width:auto}header div{gap:.3rem}
 #mode{max-width:7rem}
 @media(max-width:520px){header .brand{display:none}header div{width:100%;display:grid;grid-template-columns:1.55fr .68fr .68fr .72fr .86fr .94fr}header button,header select{width:100%;min-width:0;padding:.3rem .1rem;font-size:.73rem}.hud #levelLabel{font-size:.77rem}.hud .bar{min-width:20px}.hud{gap:.32rem}}
 @media(max-height:500px) and (orientation:landscape){.controls button{min-height:44px}}
+
+/* Full-width controller: thumbs remain near the device edges. */
+html{overscroll-behavior:none}
+body{min-height:100svh}
+.shell{width:min(100%,84rem);padding:max(.55rem,env(safe-area-inset-top)) max(.65rem,env(safe-area-inset-right)) max(.65rem,env(safe-area-inset-bottom)) max(.65rem,env(safe-area-inset-left))}
+header{padding:.1rem .1rem}
+h1{font-size:clamp(1.25rem,3.8vw,2.4rem)}
+.gamepad{display:grid;grid-template-columns:clamp(100px,13vw,164px) minmax(0,1fr) clamp(100px,13vw,164px);align-items:stretch;gap:clamp(.35rem,1vw,.85rem);margin:.55rem 0 0}
+.scene{margin:0;align-self:center;min-width:0}
+.pad{display:flex;flex-direction:column;justify-content:center;gap:.7rem;align-self:stretch;min-width:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad-badge{font-size:.64rem;letter-spacing:.11em;text-align:center;color:#e3c9f8}
+.pad button{font-weight:950;min-height:clamp(70px,13vh,125px);width:100%;font-size:clamp(.9rem,1.9vw,1.25rem);padding:.42rem .25rem;box-shadow:inset 0 2px #ffffff90,0 5px #140b29;touch-action:none;user-select:none;-webkit-user-select:none}
+.pad button small{display:block;font-size:.72rem;font-weight:750}
+.pad button:active,.pad button.held{transform:translateY(3px);box-shadow:inset 0 2px #ffffff80,0 2px #140b29}
+.pad button.ready{outline:3px solid #fff4e0;outline-offset:2px;box-shadow:0 0 18px #fff3a270}
+.pad button:disabled{opacity:.59;cursor:default}
+.steer{display:grid;gap:.6rem}
+.steer-btn{background:linear-gradient(145deg,#d9e8ff,#a6bafb)}
+.pad .steer-btn{min-height:clamp(63px,9vh,86px)}
+.pad .dash{background:linear-gradient(#ffd5f5,#f197d9)}
+.pad .jump{background:linear-gradient(#fff0aa,#ffbf54)}
+.pad .bubble{background:linear-gradient(#c9ffed,#79e3d3)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;margin-top:.7rem}
+.stages button{min-height:46px;min-width:0;font-size:.9rem;display:grid;place-items:center;gap:0;line-height:1;padding:.35rem .15rem}
+.stages button .stage-num{font-size:.67rem;font-weight:800;opacity:.8}
+.stages button.dream{background:linear-gradient(135deg,#7954a1,#463b7c);color:#fff}
+.stages button:disabled{opacity:.36}
+.stages button:not(:disabled){box-shadow:inset 0 0 0 1px #cfb2f3}
+.card{width:min(100%,34rem);margin:auto}
+.overlay{display:flex;align-items:flex-start;justify-content:center}
+.card p{line-height:1.28}
+.dream-badge{color:#ffd98e;letter-spacing:.05em;font-size:.68rem}
+.prompt{min-height:2.4rem;font-size:clamp(1rem,2.55vw,1.35rem)}
+#levelLabel{font-size:clamp(.73rem,1.8vw,1rem)}
+#hearts{letter-spacing:.09em}
+@media (pointer:coarse){.pad button small{display:none}.pad button{font-size:clamp(.94rem,2.4vw,1.4rem)}}
+@media(max-aspect-ratio:4/5) and (orientation:portrait){
+ .shell{padding:max(.5rem,env(safe-area-inset-top)) max(.5rem,env(safe-area-inset-right)) max(.5rem,env(safe-area-inset-bottom)) max(.5rem,env(safe-area-inset-left))}
+ .gamepad{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'world world' 'left right';align-items:start;gap:.6rem 1.35rem}
+ .scene{grid-area:world}.left-pad{grid-area:left}.right-pad{grid-area:right}
+ .pad{justify-content:flex-start;gap:.4rem}.pad button{min-height:76px;font-size:1.15rem}.pad .steer-btn{min-height:64px}
+ .steer{grid-template-columns:1fr 1fr;gap:.35rem}.steer-btn{font-size:.92rem!important}
+ .pad-badge{font-size:.66rem}
+ .gamepad:has(.overlay:not([hidden])) .scene canvas{min-height:345px;object-fit:cover}
+ .overlay{padding:.45rem}.card{padding:.65rem}
+ .prompt{min-height:2rem;margin:.25rem 0}.foot{font-size:.72rem;margin:.2rem 0}
+ .hud{font-size:.82rem}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .shell{width:100%;padding:max(.25rem,env(safe-area-inset-top)) max(.45rem,env(safe-area-inset-right)) max(.25rem,env(safe-area-inset-bottom)) max(.45rem,env(safe-area-inset-left))}
+ .gamepad{grid-template-columns:clamp(86px,15vw,128px) minmax(0,1fr) clamp(86px,15vw,128px);gap:.45rem;margin-top:.25rem;align-items:center}
+ .pad{gap:.35rem}.pad-badge{display:none}.pad button{min-height:57px;font-size:.91rem}.pad .steer-btn{min-height:48px}.steer{gap:.3rem}
+ canvas{max-height:62svh;object-fit:contain}
+ .prompt{min-height:1.5rem;font-size:.99rem;padding:.1rem}
+ .card{padding:.45rem}.card h2{font-size:1.1rem}.card p{font-size:.77rem}
+ .stages{gap:.2rem;margin-top:.4rem}.stages button{min-height:35px;font-size:.8rem}
+ header button,header select{min-height:36px}
+}
+
+/* Last playtest refinement: anchor thumbs by the lower corners, never cover the scene. */
+.pad{justify-content:flex-end;padding-bottom:.25rem}
+.pad button{opacity:.94}
+.pad button.ready,.pad button.held{opacity:1}
+.pad button:disabled{opacity:.57}
+.rotate-tip{display:none;margin:.3rem 0;text-align:center;color:#e5c7f5;font-weight:650;font-size:.81rem}
+@media(max-aspect-ratio:4/5) and (orientation:portrait){.pad{justify-content:flex-start;padding-bottom:0}.rotate-tip{display:block}}
+@media(max-height:500px) and (orientation:landscape){.pad{justify-content:flex-end;padding-bottom:0}}
 </style></head>
 <body><main class="shell" id="app">
 <header><span class="brand" id="brand">MYRA’S SPELLETJES</span><div><select id="mode" aria-label="Moeilijkheid / Difficulty"><option value="adventure">Avontuur</option><option value="easy">Makkelijk</option></select><button id="music" aria-label="Muziek / Music" aria-pressed="true" title="Muziek / Music">♫</button><button id="effects" aria-label="Geluidseffecten / Sound effects" aria-pressed="true" title="Geluidseffecten / Sound effects">🔔</button><select id="lang" aria-label="Taal / Language"><option value="nl">NL</option><option value="en">EN</option></select><button id="say" aria-label="Lees de opdracht voor">🔊 Luister</button><button id="pause" disabled>⏸ Pauze</button></div></header>
 <h1 id="gameTitle">Myra en het Flessenmonster</h1>
-<div class="hud"><span id="levelLabel">5 avonturen</span><div class="bar" id="progressBar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div><span id="hearts">♥ ♥ ♥ ♥</span><span id="stars">⭐ 0</span></div>
-<section class="scene" aria-label="Spelwereld"><canvas id="world" width="960" height="496" aria-hidden="true"></canvas>
-<div class="overlay" id="overlay"><div class="card"><h2 id="cardTitle"></h2><p id="cardText"></p><button id="primary"></button><button id="second" hidden></button><nav class="stages" id="stages" aria-label="Kies een vrijgespeeld level"></nav></div></div>
+<div class="hud"><span id="levelLabel">15 avonturen</span><div class="bar" id="progressBar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div><span id="hearts">♥ ♥ ♥</span><span id="stars">⭐ 0</span></div>
+<div class="gamepad"><div class="pad left-pad" aria-label="Left hand controls"><div class="pad-badge" id="leftHand">LINKS</div><div class="steer" id="steer" hidden><button id="up" class="steer-btn" disabled>▲ Hoger <small>W / ↑</small></button><button id="down" class="steer-btn" disabled>▼ Lager <small>S / ↓</small></button></div><button id="dash" class="dash" disabled>⚡ Sprint <small>Shift / →</small></button></div><section class="scene" aria-label="Spelwereld"><canvas id="world" width="960" height="496" aria-hidden="true"></canvas>
+<div class="overlay" id="overlay"><div class="card"><h2 id="cardTitle"></h2><p id="cardText"></p><button id="primary"></button><button id="second" hidden></button><nav class="stages" id="stages" aria-label="Kies een vrijgespeeld level"></nav><a class="home-link" id="home" href="/">⬅ MyGames</a></div></div>
 </section>
+<div class="pad right-pad" aria-label="Right hand controls"><div class="pad-badge" id="rightHand">RECHTS</div><button id="jump" class="jump" disabled>⬆ Spring <small>Spatie / ↑</small></button><button id="bubble" class="bubble" disabled>🫧 Bellen <small>B / X</small></button></div>
+</div>
+<p class="rotate-tip" id="rotateTip">↻ Draai je telefoon voor meer ruimte</p>
 <p class="prompt" id="prompt" aria-live="polite"></p>
-<div class="controls"><button id="dash" class="dash" disabled>⚡ Sprint <small>Shift / →</small></button><button id="jump" class="jump" disabled>⬆ Spring <small>Spatie / ↑</small></button><button id="bubble" class="bubble" disabled>🫧 Bellen <small>B / X</small></button></div>
 <p class="foot" id="foot">Myra rent vanzelf. Kies de actie als de hindernis dichtbij komt.</p>
 </main><script>
 'use strict';
@@ -31,6 +103,18 @@ const levels=[
  {name:'Het Zoemende Bos',monster:'Zoemmonster',tag:'🐝',tone:'#ffd568',sky:'#72cfcb',horizon:'#efdf95',hill:'#469d7e',land:'#285462',skin:'#ffe36f',gates:['bees','log','bees','water','flower','boss']},
  {name:'De Bubbelgrot',monster:'Blacky, de vliegdraak',tag:'💎',tone:'#9ec6ff',sky:'#2d2766',horizon:'#846cc5',hill:'#514a99',land:'#29264e',skin:'#a4bdff',gates:['crystal','flower','ride','wing','bees','landing']},
  {name:'De Maanberg',monster:'Groot Griezelmonster',tag:'🌙',tone:'#e0aeff',sky:'#332757',horizon:'#c577ad',hill:'#66477b',land:'#342c56',skin:'#dcb1ff',gates:['log','crystal','bees','water','flower','boss']}
+,
+ // Bibi's dream worlds. The second round brings back each vehicle with trickier routes.
+ {name:'Snoepstad',en:'Candy City',monster:'Bibi Toeter',monsterEn:'Bibi Honk',tag:'🚗',move:'drive',boss:'horn',tone:'#ffc66f',sky:'#4c489a',horizon:'#f8a6ca',hill:'#916cba',land:'#454363',skin:'#ffba78'},
+ {name:'Wolkenhaven',en:'Cloud Harbour',monster:'Bibi Wervel',monsterEn:'Bibi Whirl',tag:'✈️',move:'fly',boss:'cloud',tone:'#f9d99d',sky:'#478ccd',horizon:'#eeb5f6',hill:'#9b7cce',land:'#445f93',skin:'#e0d4ff'},
+ {name:'Regenboogjungle',en:'Rainbow Jungle',monster:'Bibi Wiebel',monsterEn:'Bibi Wobble',tag:'🌈',move:'run',boss:'jelly',tone:'#43e0a1',sky:'#86c8dd',horizon:'#ffdda5',hill:'#4eb38d',land:'#306f64',skin:'#f6a0d4'},
+ {name:'Koraalpaleis',en:'Coral Palace',monster:'Bibi Blub',monsterEn:'Bibi Blub',tag:'🐠',move:'swim',boss:'octopus',tone:'#69efd6',sky:'#126aab',horizon:'#38c8bf',hill:'#1e88aa',land:'#1d416b',skin:'#fda69b'},
+ {name:'Maanrivier',en:'Moon River',monster:'Bibi Golf',monsterEn:'Bibi Wave',tag:'⛵',move:'boat',boss:'wave',tone:'#8fe7ee',sky:'#403d81',horizon:'#f5b5d3',hill:'#806dab',land:'#355b88',skin:'#91e7df'},
+ {name:'Neon Droomstad',en:'Neon Dream City',monster:'Bibi Turbo',monsterEn:'Bibi Turbo',tag:'🏎️',move:'drive',boss:'robot',tone:'#ed9fff',sky:'#1b205b',horizon:'#ba70c5',hill:'#655198',land:'#2d315c',skin:'#92e8ff'},
+ {name:'Sterrenstorm',en:'Star Storm',monster:'Bibi Komeet',monsterEn:'Bibi Comet',tag:'🚀',move:'fly',boss:'comet',tone:'#ffe6ad',sky:'#202455',horizon:'#846cc5',hill:'#59468d',land:'#332c58',skin:'#ffbd7c'},
+ {name:'Snoepkristalgrot',en:'Candy Crystal Cave',monster:'Bibi Prisma',monsterEn:'Bibi Prism',tag:'💎',move:'run',boss:'crystal',tone:'#9bf3e9',sky:'#32275e',horizon:'#cba0ec',hill:'#876dc3',land:'#47437e',skin:'#b4a1f4'},
+ {name:'Diepzeedroom',en:'Deep Sea Dream',monster:'Bibi Lantaarn',monsterEn:'Bibi Lantern',tag:'🐚',move:'swim',boss:'angler',tone:'#63dff4',sky:'#202953',horizon:'#258da0',hill:'#346b91',land:'#263b5f',skin:'#d3a9ff'},
+ {name:'Bibi’s Droomkroon',en:'Bibi’s Dream Crown',monster:'Bibi Droomkoning',monsterEn:'Bibi Dream King',tag:'👑',move:'boat',boss:'king',tone:'#ffd988',sky:'#633a8a',horizon:'#ef81bb',hill:'#a66baa',land:'#66518d',skin:'#ffe0a2'}
 ];
 const gates={
  wind:{action:'dash',title:'Sprint door de wind!',icon:'⚡'},
@@ -43,7 +127,24 @@ const gates={
  ride:{action:'jump',title:'Spring op Blacky en vlieg!',icon:'🐉'},
  wing:{action:'jump',title:'Vlieg hoger, Blacky!',icon:'🐉'},
  landing:{action:'bubble',title:'Blaas een bel voor Blacky!',icon:'🐉'},
- boss:{action:'bubble',title:'Vang het monster in een zeepbel!',icon:'👾'}
+ boss:{action:'bubble',title:'Vang het monster in een zeepbel!',icon:'👾'},
+ lane:{action:'lane',title:'Volg de lichtjes!',icon:'✨'},
+ boost:{action:'dash',title:'Geef gas!',en:'Boost!',icon:'⚡'},
+ ramp:{action:'jump',title:'Spring van de schans!',en:'Hop off the ramp!',icon:'⬆'},
+ cone:{action:'bubble',title:'Bellen tegen de droomkegels!',en:'Bubble the dream cones!',icon:'🫧'},
+ windring:{action:'dash',title:'Vlieg snel door de sterrenring!',en:'Boost through the star ring!',icon:'⚡'},
+ loop:{action:'jump',title:'Vlieg over de wolk!',en:'Glide over the cloud!',icon:'⬆'},
+ cloud:{action:'bubble',title:'Blaas de mist weg!',en:'Blow the mist away!',icon:'🫧'},
+ current:{action:'dash',title:'Zwem snel door de stroming!',en:'Swim quickly through the current!',icon:'⚡'},
+ pearl:{action:'jump',title:'Pak de luchtparel!',en:'Collect the air pearl!',icon:'⬆'},
+ jellyfish:{action:'bubble',title:'Blaas bellen langs de kwal!',en:'Bubble past the jellyfish!',icon:'🫧'},
+ sail:{action:'dash',title:'Vang de wind in je zeil!',en:'Catch the wind in your sail!',icon:'⚡'},
+ wave:{action:'jump',title:'Spring over de golf!',en:'Hop over the wave!',icon:'⬆'},
+ buoy:{action:'bubble',title:'Blaas een bel bij de boei!',en:'Bubble the buoy!',icon:'🫧'},
+ mushroom:{action:'jump',title:'Spring over de droompaddenstoel!',en:'Jump over the dream mushroom!',icon:'⬆'},
+ rainbow:{action:'dash',title:'Sprint over de regenboog!',en:'Dash across the rainbow!',icon:'⚡'},
+ climb:{action:'climb',title:'Klim omhoog, pak de ster en klim omlaag!',en:'Climb up, collect the star, then climb down!',icon:'🪜'},
+ goo:{action:'bubble',title:'Blaas de kleverige bellen weg!',en:'Bubble the sticky clouds!',icon:'🫧'}
 };
 const patterns=[
  [[4,'water'],[8,'wind'],[12,'log'],[14,'water'],[19,'flower'],[24,'wind'],[29,'water'],[31,'log'],[35,'flower'],[40,'wind'],[45,'log'],[50,'flower'],[55,'boss'],[57,'boss']],
@@ -52,16 +153,39 @@ const patterns=[
  [[4,'crystal'],[8,'wind'],[12,'flower'],[16,'crystal'],[20,'wind'],[25,'ride'],[29,'wing'],[31,'wing'],[35,'drift'],[39,'bees'],[43,'wing'],[46,'drift'],[50,'bees'],[55,'landing'],[57,'landing']],
  [[4,'wind'],[8,'crystal'],[10,'water'],[14,'flower'],[18,'wind'],[21,'crystal'],[23,'water'],[26,'bees'],[30,'wind'],[34,'crystal'],[36,'water'],[39,'flower'],[43,'wind'],[47,'bees'],[51,'boss'],[53,'crystal'],[55,'wind'],[57,'boss'],[59,'boss']]
 ].map(x=>x.map(([s,id])=>({at:s*1000,id,action:gates[id].action})));
+
+const movement=i=>levels[i].move||'run';
+const climbable=i=>i===7||i===12;
+const steered=i=>['drive','fly','swim','boat'].includes(movement(i));
+const durationFor=i=>i<5?ROUTE:i<10?64000:70000;
+const bossNeed=i=>i<5?1:i<10?2:3;
+const WINDOWS=[1380,1270,1150,1090,1040,1350,1300,1240,1210,1180,1130,1100,1050,1000,970];
+const makeEvent=(sec,id,lane=null)=>({at:Math.round(sec*1000),id,action:gates[id].action,lane});
+// Hand-authored rhythms; each cycle alternates steering and active skills.
+// Each steering gate requires being physically in the glowing track at arrival.
+// Later bosses require the right track AND bubbles, with multiple hits.
+const scenes=[
+ [ [4,'lane',0],[8,'boost'],[12,'lane',2],[16,'ramp'],[20,'lane',1],[24,'cone'],[28,'lane',0],[32,'boost'],[36,'lane',2],[40,'ramp'],[44,'lane',1],[48,'cone'],[52,'lane',0],[55,'boss',0],[58,'boss',1],[61,'boss',2] ],
+ [ [4,'lane',0],[8,'windring'],[12,'lane',2],[15,'loop'],[19,'lane',1],[23,'cloud'],[26,'lane',2],[30,'windring'],[34,'lane',0],[37,'loop'],[41,'lane',1],[44,'cloud'],[48,'lane',2],[51,'windring'],[55,'boss',2],[58,'boss',0],[61,'boss',1] ],
+ [ [4,'mushroom'],[7,'rainbow'],[10,'goo'],[13,'climb'],[17,'log'],[19,'rainbow'],[22,'goo'],[25,'water'],[28,'climb'],[32,'rainbow'],[34,'flower'],[38,'log'],[41,'goo'],[44,'rainbow'],[47,'mushroom'],[51,'boss'],[54,'water'],[57,'boss'],[60,'boss'] ],
+ [ [4,'lane',2],[8,'pearl'],[12,'lane',0],[15,'current'],[18,'lane',1],[21,'jellyfish'],[25,'lane',2],[28,'pearl'],[31,'lane',0],[34,'current'],[37,'lane',2],[40,'jellyfish'],[43,'lane',1],[46,'pearl'],[49,'current'],[52,'lane',0],[55,'boss',0],[58,'boss',2],[61,'boss',1] ],
+ [ [4,'lane',0],[7,'sail'],[10,'wave'],[13,'lane',2],[16,'buoy'],[19,'lane',1],[22,'wave'],[25,'sail'],[28,'lane',0],[31,'buoy'],[34,'lane',2],[37,'wave'],[40,'sail'],[43,'lane',1],[46,'buoy'],[49,'wave'],[52,'lane',0],[55,'boss',0],[58,'boss',2],[61,'boss',1] ],
+ [ [3,'lane',2],[6,'boost'],[9,'lane',0],[12,'ramp'],[15,'cone'],[18,'lane',1],[21,'boost'],[24,'lane',2],[27,'ramp'],[30,'lane',0],[33,'cone'],[36,'lane',2],[39,'boost'],[42,'ramp'],[45,'lane',1],[48,'cone'],[51,'lane',0],[54,'boost'],[57,'boss',0],[60,'boss',2],[63,'boss',1],[67,'boss',0] ],
+ [ [3,'lane',0],[6,'windring'],[9,'lane',2],[12,'loop'],[15,'lane',1],[18,'cloud'],[21,'lane',0],[24,'windring'],[27,'loop'],[30,'lane',2],[33,'cloud'],[36,'lane',0],[39,'windring'],[42,'lane',2],[45,'loop'],[47,'cloud'],[50,'lane',1],[53,'windring'],[56,'boss',1],[59,'boss',2],[62,'boss',0],[66,'boss',1] ],
+ [ [3,'rainbow'],[6,'mushroom'],[8,'log'],[11,'goo'],[14,'climb'],[17,'crystal'],[19,'mushroom'],[22,'goo'],[25,'rainbow'],[28,'water'],[30,'crystal'],[33,'goo'],[36,'climb'],[39,'mushroom'],[41,'crystal'],[44,'goo'],[47,'rainbow'],[50,'log'],[52,'mushroom'],[55,'boss'],[58,'rainbow'],[60,'boss'],[63,'crystal'],[66,'boss'],[68,'boss'] ],
+ [ [3,'lane',2],[6,'pearl'],[9,'lane',0],[12,'current'],[15,'jellyfish'],[18,'lane',2],[21,'pearl'],[24,'lane',1],[27,'current'],[30,'lane',0],[33,'jellyfish'],[36,'lane',2],[39,'pearl'],[42,'current'],[45,'lane',0],[48,'jellyfish'],[51,'lane',1],[54,'pearl'],[57,'boss',1],[60,'boss',0],[63,'boss',2],[66,'boss',0] ],
+ [ [3,'lane',2],[6,'sail'],[8,'wave'],[11,'lane',0],[14,'buoy'],[17,'lane',1],[20,'wave'],[22,'sail'],[25,'lane',2],[28,'buoy'],[31,'lane',0],[34,'wave'],[36,'sail'],[39,'lane',2],[42,'buoy'],[45,'lane',1],[48,'wave'],[50,'sail'],[53,'lane',0],[56,'boss',0],[59,'boss',2],[62,'boss',1],[65,'wave'],[68,'boss',2] ]
+];
+scenes.forEach(list=>patterns.push(list.map(e=>makeEvent(...e))));
 const totalFor=i=>patterns[i].length;
-const HEARTS=[4,4,3,3,3], WINDOWS=[1380,1270,1150,1090,1040];
 function route(level=0,mode='adventure'){
- return {level,mode,elapsed:0,distance:0,mark:0,phase:'run',stars:0,hearts:HEARTS[level],bossHits:0,misses:0,combo:0,best:0,dashUntil:0,riding:false,age:0,last:null};
+ return {level,mode,elapsed:0,distance:0,mark:0,phase:'run',stars:0,hearts:3,bossHits:0,misses:0,combo:0,best:0,dashUntil:0,riding:false,age:0,last:null,lane:1,air:100,climb:null};
 }
 function activeEvent(r){return patterns[r.level][r.mark]||null;}
 function currentGate(r){const ev=activeEvent(r);return ev&&gates[ev.id];}
-function inReach(r){const ev=activeEvent(r);return !!ev&&ev.at-r.elapsed<=(r.mode==='easy'?1750:WINDOWS[r.level]);}
+function inReach(r){const ev=activeEvent(r);return !!ev&&ev.at-r.elapsed<=(r.mode==='easy'?1850:WINDOWS[r.level]);}
 function settle(r,ev,hit){
- if(hit){if(ev.id==='boss'||ev.id==='landing')r.bossHits++;r.stars++;r.combo++;r.best=Math.max(r.best,r.combo);}
+ if(hit){if(ev.id==='boss'||ev.id==='landing')r.bossHits++;if(ev.id==='pearl')r.air=100;r.stars++;r.combo++;r.best=Math.max(r.best,r.combo);}
  else{r.combo=0;r.misses++;r.hearts--;}
  if(ev.id==='ride')r.riding=true;
  r.last={id:ev.id,action:ev.action,hit,age:r.age};r.mark++;r.phase=r.hearts<=0?'failed':'run';
@@ -70,11 +194,21 @@ function advance(r, dt){
  dt=Math.max(0,dt);
  if(r.phase==='done'||r.phase==='failed')return;
  r.age+=dt;
+ if(r.phase==='climb'){
+  if(r.mode==='adventure'&&r.age>r.climb.deadline){const e=activeEvent(r);r.climb=null;settle(r,e,false);}
+  return;
+ }
  if(r.phase!=='run')return;
- const prev=r.elapsed;
- const want=Math.min(ROUTE,prev+dt);
- const ev=activeEvent(r);
- if(ev&&want>=ev.at+(r.mode==='easy'?700:420)){
+ const prev=r.elapsed, duration=durationFor(r.level);
+ const want=Math.min(duration,prev+dt), ev=activeEvent(r);
+ // Steering events settle at the actual crossing, not on a button press.
+ if(ev&&ev.id==='climb'&&want>=ev.at){
+  r.elapsed=ev.at;r.phase='climb';r.climb={height:0,top:r.level<10?2:3,got:false,deadline:r.age+(r.level<10?6500:5000)};
+ }else if(ev&&ev.id==='boss'&&r.mode==='easy'&&r.bossHits>0&&want>=ev.at){
+  r.elapsed=ev.at;settle(r,ev,true);
+ }else if(ev&&ev.id==='lane'&&want>=ev.at&&r.lane===ev.lane){
+  r.elapsed=Math.max(prev,ev.at);settle(r,ev,true);
+ }else if(ev&&want>=ev.at+(r.mode==='easy'?700:420)){
   const end=ev.at+(r.mode==='easy'?700:420);
   r.elapsed=end;
   if(r.mode==='easy')r.phase='gate';
@@ -82,21 +216,38 @@ function advance(r, dt){
  }else r.elapsed=want;
  const step=Math.max(0,r.elapsed-prev);
  r.distance+=step*.15+Math.min(step,Math.max(0,r.dashUntil-prev))*.105;
- if(r.phase==='run'&&r.elapsed>=ROUTE&&!activeEvent(r))r.phase=r.bossHits>0?'done':'failed';
+ // Surface replenishes the air meter; pearls refill it. In Easy it never runs out.
+ if(movement(r.level)==='swim'&&step){
+  r.air=Math.max(0,Math.min(100,r.air+step*(r.lane===0?.025:-.0028)));
+  if(!r.air&&r.mode==='adventure'){r.hearts--;r.air=100;r.last={id:'air',hit:false,age:r.age};if(r.hearts<=0)r.phase='failed';}
+ }
+ if(r.phase==='run'&&r.elapsed>=duration&&!activeEvent(r))r.phase=r.bossHits>=(r.mode==='easy'?1:bossNeed(r.level))?'done':'failed';
 }
 function attempt(r,action){
  if(r.phase==='done'||r.phase==='failed')return false;
- if(action==='dash')r.dashUntil=Math.max(r.dashUntil,r.elapsed+1450);
  const ev=activeEvent(r);
- if(!ev||ev.action!==action||!inReach(r))return false;
+ if(r.phase==='climb'){
+  if(action==='up'&&!r.climb.got){r.climb.height=Math.min(r.climb.top,r.climb.height+1);if(r.climb.height===r.climb.top)r.climb.got=true;}
+  else if(action==='down'&&r.climb.got){r.climb.height=Math.max(0,r.climb.height-1);if(r.climb.height===0){r.climb=null;settle(r,ev,true);return true;}}
+  return false;
+ }
+ if(action==='up'||action==='down'){
+  if(!steered(r.level))return false;
+  r.lane=Math.max(0,Math.min(2,r.lane+(action==='up'?-1:1)));
+  if(ev?.id==='lane'&&r.phase==='gate'&&r.lane===ev.lane){settle(r,ev,true);return true;}
+  return false;
+ }
+ if(action==='dash')r.dashUntil=Math.max(r.dashUntil,r.elapsed+1450);
+ if(!ev||ev.action!==action||!inReach(r)||ev.id==='climb')return false;
+ if(ev.lane!==null&&ev.lane!==undefined&&r.lane!==ev.lane&&!(ev.id==='boss'&&r.mode==='easy'))return false;
  settle(r,ev,true);return true;
 }
-if(typeof module!=='undefined')module.exports={levels,gates,route,advance,currentGate,attempt,activeEvent,inReach,patterns,totalFor,ROUTE};
+if(typeof module!=='undefined')module.exports={levels,gates,route,advance,currentGate,attempt,activeEvent,inReach,patterns,totalFor,ROUTE,durationFor,movement,steered,climbable,bossNeed};
 
 'use strict';
 const audio={ctx:null,music:true,sfx:true,musicBus:null,sfxBus:null,ambient:null,next:0,beat:0};
 const melody=[0,7,12,7,4,9,12,9,2,7,11,7,4,9,14,9];
-const roots=[65.41,73.42,61.74,82.41,55];
+const roots=[65.41,73.42,61.74,82.41,55,73.42,82.41,65.41,55,69.30,77.78,92.50,65.41,51.91,82.41];
 function soundStart(){
  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
  try{
@@ -112,7 +263,7 @@ function soundStart(){
    source.buffer=buf;source.loop=true;filter.type='lowpass';filter.frequency.value=600;gain.gain.value=.05;
    source.connect(filter);filter.connect(gain);gain.connect(audio.musicBus);source.start();audio.ambient=filter;audio.next=ctx.currentTime;
   }
-  if(audio.ctx.state==='suspended')audio.ctx.resume().catch(()=>{});
+  if(['suspended','interrupted'].includes(audio.ctx.state))audio.ctx.resume().catch(()=>{});
  }catch{}
 }
 function note(bus,f,t,length,vol,shape='sine',end=f){
@@ -125,13 +276,13 @@ function soundMix(run){
  const ctx=audio.ctx;if(!ctx)return;
  audio.musicBus.gain.setTargetAtTime(audio.music&&run?.24:0,ctx.currentTime,.07);
  audio.sfxBus.gain.setTargetAtTime(audio.sfx?.47:0,ctx.currentTime,.035);
- if(audio.ambient)audio.ambient.frequency.setTargetAtTime([870,650,510,330,490][r.level],ctx.currentTime,.1);
+ if(audio.ambient)audio.ambient.frequency.setTargetAtTime([870,650,510,330,490,810,930,700,245,430,980,1100,540,185,550][r.level],ctx.currentTime,.1);
 }
 function musicTick(){
  const ctx=audio.ctx;if(!ctx||ctx.state!=='running'||!audio.music)return;
  const now=ctx.currentTime, root=roots[r.level];
  if(audio.next<now-.17)audio.next=now+.015;
- const interval=[.46,.43,.42,.49,.39][r.level];
+ const interval=[.46,.43,.42,.49,.39,.43,.48,.40,.55,.49,.36,.38,.35,.47,.40][r.level];
  while(audio.next<now+.17){
   const i=audio.beat++%16,t=audio.next,mel=root*4*2**(melody[i]/12);
   note(audio.musicBus,mel,t,.38,.20,'sine');
@@ -143,6 +294,7 @@ function musicTick(){
 function sfx(name){
  const ctx=audio.ctx;if(!ctx||ctx.state!=='running'||!audio.sfx)return;
  const t=ctx.currentTime;
+ if(name==='steer')note(audio.sfxBus,330,t,.115,.11,'sine',440);
  if(name==='jump')note(audio.sfxBus,260,t,.26,.23,'sine',630);
  if(name==='dash'){note(audio.sfxBus,140,t,.42,.19,'triangle',390);note(audio.sfxBus,279,t+.035,.27,.11,'sine',780);}
  if(name==='bubble'){note(audio.sfxBus,540,t,.23,.19,'sine',790);note(audio.sfxBus,870,t+.09,.15,.13,'sine',510);}
@@ -152,13 +304,229 @@ function sfx(name){
 }
 
 </script><script>
+// Dream world artwork and vehicle mechanics. All art is vector Canvas, offline.
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const trackYs={
+ drive:[290,342,394], fly:[170,265,360], swim:[170,278,385], boat:[280,335,390]
+};
+const laneY=(i,lane)=>{const a=trackYs[movement(i)];if(!a)return G-4;const lo=Math.floor(clamp(lane,0,2)),hi=Math.min(2,lo+1);return a[lo]+(a[hi]-a[lo])*(lane-lo);};
+let viewLane=1;
+function glow(x,y,r,color){
+ const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#ffffff00');oval(x,y,r,r,g);
+}
+function wavePath(y,d,amp,col,width=3){
+ c.beginPath();for(let x=0;x<=W;x+=8){let yy=y+Math.sin((x+d)/42)*amp+Math.sin((x+d*.7)/100)*amp*.45;if(x)c.lineTo(x,yy);else c.moveTo(x,yy);}c.strokeStyle=col;c.lineWidth=width;c.stroke();
+}
+function cloudShape(x,y,s,col){
+ oval(x,y,65*s,19*s,col);oval(x-25*s,y-15*s,30*s,27*s,col);oval(x+11*s,y-22*s,39*s,32*s,col);oval(x+44*s,y-5*s,29*s,19*s,col);
+}
+function scenery(l,d,t,index){
+ const mode=movement(index);
+ c.fillStyle=gradient(0,H,[[0,l.sky],[.63,l.horizon],[1,l.land]]);c.fillRect(0,0,W,H);
+ const night=index>=10||mode==='boat';
+ // Dream sun and star field
+ glow(759,100,112,'#ffe9b970');oval(759,100,51,51,night?'#ffe9f0':'#fff3b7');
+ for(let i=0;i<32;i++){const x=((i*103-d*.06+W*100)%(W+25)),y=28+rnd(i+43)*180;star(x,y,2+rnd(i+21)*5,night?'#fff5cfbc':'#ffffff65');}
+ if(mode==='drive'){
+  // Two independently scrolling city silhouettes, glowing windows and three roadway tracks.
+  for(let layer=0;layer<2;layer++){
+   const shift=d*(.13+layer*.17), ww=layer?77:110;
+   for(let j=-1;j<16;j++){
+    const n=Math.floor(shift/ww)+j,x=j*ww-(shift%ww),bh=65+rnd(n+31+layer*193)*136,base=256+layer*10;
+    box(x,base-bh,ww-8,bh,7,layer?l.hill:l.land+'80');box(x+9,base-bh-8,ww-26,10,5,layer?l.tone+'a0':l.hill);
+    if(layer){for(let row=0;row<Math.floor(bh/23);row++){for(let a=0;a<3;a++)if(rnd(n*57+row*3+a)>.26)box(x+9+a*19,base-bh+13+row*21,10,10,2,index>9?'#9df4fb95':'#ffedcb95');}}
+   }
+  }
+  c.fillStyle=gradient(255,H,[[0,'#444260'],[1,'#211d37']]);c.fillRect(0,250,W,H-250);
+  line([[0,252],[W,252]],l.tone,4);line([[0,444],[W,444]],l.tone,4);
+  for(let i=-1;i<13;i++){let x=i*102-d%102;for(let y of [318,370,422])box(x,y,56,4,2,'#e1cefa80');}
+  // Candy street lights
+  for(let i=-1;i<7;i++){const x=i*190-d*.63%190;line([[x,250],[x,200],[x+23,186]],'#3b3466',6);glow(x+24,185,24,'#ffe5b27a');oval(x+23,185,12,7,'#fff0ba');}
+ }else if(mode==='fly'){
+  for(let i=-1;i<10;i++){let x=i*150-d*.27%150;cloudShape(x,90+rnd(i+7)*60,.65,'#ffffff36');}
+  for(let i=-1;i<8;i++){let x=i*200-d*.53%200;cloudShape(x,435+rnd(i+21)*15,1.35,'#ffd9f1a0');cloudShape(x+45,453,1.0,'#e6d5fbd0');}
+  for(let i=0;i<11;i++){let x=(i*111-d*.8%111),y=100+rnd(i+3)*295;line([[x,y],[x+27,y]],'#fff9e42a',3);}
+ }else if(mode==='swim'){
+  // Caustic light rays, drifting bubbles, seaweed and coral with layered seabed.
+  c.fillStyle=gradient(0,H,[[0,l.sky],[.26,'#2baece55'],[1,l.land]]);c.fillRect(0,0,W,H);
+  for(let i=0;i<7;i++){let x=i*180-90+t*3%180;path([[x,0],[x+36,0],[x+200,411],[x+115,438]],'#bdf9ef12');}
+  for(let i=0;i<23;i++){const x=(i*83-d*.37%83),y=((423+rnd(i)*300-t*(12+rnd(i)*12))%470+470)%470;oval(x,y,3+rnd(i)*5,3+rnd(i)*5,'#c9ffff45');}
+  for(let i=-1;i<13;i++){let x=i*88-d*.35%88;oval(x,465,75,29,l.hill);oval(x+23,484,55,26,l.land);}
+  for(let i=-1;i<10;i++){let x=i*110-d*.75%110,n=Math.floor(d*.75/110)+i;for(let k=0;k<4;k++){let yy=432-rnd(n+k)*54;line([[x+k*11,481],[x+k*11+Math.sin(t*1.5+k)*9,yy+22],[x+k*11-6,yy]],k%2?l.tone:'#f5a5bf',6);}}
+  for(let i=0;i<6;i++){let x=(i*214-d*.42%214),y=125+rnd(i+8)*180;oval(x,y,18,8,'#e6bbfba0');path([[x-12,y],[x-28,y-10],[x-26,y+10]],'#ffdbaca0');}
+ }else if(mode==='boat'){
+  for(let i=-1;i<10;i++){let x=i*133-d*.16%133;oval(x,241,88,48,l.hill);oval(x+49,255,65,41,l.land+'c0');}
+  c.fillStyle=gradient(245,H,[[0,'#75d6e5'],[.33,'#478cc0'],[1,'#334d8d']]);c.fillRect(0,245,W,H-245);
+  for(let y=268;y<496;y+=24)wavePath(y,d*.8,4,y%3?'#d1fff358':'#ffffff8a',3);
+  for(let i=0;i<11;i++){let x=(i*121-d*.65%121),y=267+rnd(i)*200;box(x,y,32+rnd(i+1)*20,3,2,'#eefff073');}
+  for(let i=-1;i<6;i++){let x=i*198-d*.28%198;path([[x-15,243],[x,183],[x+15,243]],l.tone);oval(x,185,13,13,'#fff2b0');}
+ }else {
+  // Glowing jungle or cave. Crystal silhouettes and giant mushrooms are scenery, not hazards.
+  landscape(l,d*.8,t,index);
+  for(let i=-1;i<9;i++){
+   let x=i*132-d*.44%132,n=Math.floor(d*.44/132)+i;
+   if(index===12){path([[x-22,344],[x-31,270],[x,184+rnd(n)*70],[x+34,250],[x+36,344]],l.hill);path([[x,184+rnd(n)*70],[x+34,250],[x+36,344],[x+3,344]],l.tone+'99');}
+   else{line([[x,365],[x+8,293],[x,260]],'#438669',12);oval(x,260,53,22,'#ffb1d0');oval(x-20,252,11,6,'#ffe9ba');oval(x+22,250,10,6,'#ffe9ba');}
+  }
+ }
+ if(steered(index))for(let i=0;i<3;i++){let y=laneY(index,i);line([[0,y+9],[W,y+9]],'#ffffff29',2);}
+}
+// Stage-specific player silhouettes, scaled to match first chapter.
+function vehicle(mode,x,y,t,jump){
+ c.save();c.translate(x,y-jump);
+ if(mode==='drive'){
+  oval(0,5,65,13,'#12183470');box(-57,-38,112,39,13,gradient(-42,2,[[0,'#ff9bdf'],[1,'#b14595']]));
+  path([[-35,-37],[-20,-64],[22,-64],[40,-37]],'#fbc4ec');path([[-26,-39],[-13,-58],[18,-58],[31,-39]],'#8be9ef');line([[4,-58],[4,-40]],'#4e699d',4);
+  c.save();c.translate(2,-40);c.scale(.54,.54);girl(0,0,t,true);c.restore();
+  box(-58,-30,18,11,5,'#fff4bf');box(44,-29,12,13,5,'#ffe7a4');star(-5,-19,10,'#fff3a9');
+  for(let xx of [-33,35]){oval(xx,4,19,19,'#26233f');oval(xx,4,9,9,'#bdb4e2');oval(xx,4,4,4,'#f8eafe');}
+ }else if(mode==='fly'){
+  const rock=levels[r.level].boss==='comet';
+  c.rotate(reduced?0:Math.sin(t*4)*.025);
+  glow(-65,-14,40,'#ffeca767');path([[-42,-17],[-81,-29],[-62,-15],[-85,1],[-42,-2]],'#ffcd78');
+  if(rock){path([[-60,-24],[-30,-39],[46,-36],[73,-14],[48,7],[-31,12],[-59,2]],gradient(-44,15,[[0,'#f4dbff'],[.5,'#b981e7'],[1,'#744fbd']]));}
+  else {oval(0,-12,63,22,gradient(-36,8,[[0,'#ffceeb'],[1,'#ce66b6']]));path([[-45,-23],[-68,-52],[-55,-48],[-26,-20]],'#d59eea');path([[-8,-5],[-31,30],[13,27],[37,-3]],'#ffd177');}
+  oval(26,-29,22,18,'#8feaf0');c.save();c.translate(24,-22);c.scale(.55,.55);girl(0,0,t,true);c.restore();star(-14,-10,11,'#fff2a1');
+  box(-12,-34,29,6,3,'#fff0ec');
+ }else if(mode==='swim'){
+  c.rotate(-Math.PI/10);
+  line([[-30,15],[-48,22+Math.sin(t*13)*6]],'#f4dfa5',12);
+  path([[-47,17],[-64,10],[-71,24],[-47,29]],'#ffb0dd');path([[-48,6],[-63,-1],[-69,9],[-46,12]],'#e3b2fb');
+  c.rotate(Math.PI/10);c.save();c.translate(3,14);c.scale(.93,.93);girl(0,0,t,true);c.restore();
+  oval(10,-53,18,14,'#bafcff6e');line([[-5,-52],[27,-52]],'#80e0f8',4);line([[27,-52],[32,-70]],'#ffd67d',5);
+  for(let i=0;i<3;i++)shine(46+i*10,-46-i*13,4+i*1.8);
+ }else if(mode==='boat'){
+  line([[-80,15],[-35,18],[20,15],[67,13]],'#d7ffff89',3);
+  path([[-66,-17],[70,-17],[46,14],[-37,14]],gradient(-20,17,[[0,'#fff0ac'],[1,'#cc7eb1']]));line([[-57,-10],[62,-10]],'#fcdd8c',5);
+  line([[-8,-18],[-8,-84]],'#e9d9f9',5);path([[-7,-81],[-7,-20],[52,-20]],'#f4a8d7');path([[-15,-71],[-49,-24],[-15,-24]],'#fff0af');star(13,-33,9,'#fff0af');
+  c.save();c.translate(-31,-17);c.scale(.63,.63);girl(0,0,t,true);c.restore();
+ }
+ c.restore();
+}
+function dreamMonster(x,y,l,t,lv){
+ c.save();c.translate(x,y);let scl=lv<10?1.02:1.13;
+ if(l.boss==='king')scl=1.28;c.scale(scl,scl);c.rotate(reduced?0:Math.sin(t*2.7)*.035);
+ const fill=gradient(-126,12,[[0,'#fff5e8'],[.30,l.skin],[1,l.tone]]);
+ oval(0,9,61,13,'#1c1b4e45');
+ const k=l.boss;
+ if(k==='horn'||k==='robot'){
+  box(-61,-85,122,89,20,fill);box(-39,-109,78,40,13,fill);line([[0,-108],[0,-132]],l.tone,7);glow(0,-136,20,'#fff2a170');oval(0,-136,10,10,'#fff0ae');
+  for(let xx of [-62,62]){box(xx-12,-59,24,44,9,l.tone);oval(xx,-26,13,13,l.skin);}box(-48,-14,96,23,9,'#524569');for(let i=-1;i<=1;i++)star(i*25,-2,7,'#ffde87');
+ }else if(k==='cloud'||k==='comet'){
+  if(k==='comet'){for(let i=0;i<5;i++)path([[-40,-50+i*10],[-115-i*5,-90+i*23],[-90,-38+i*10]],i%2?'#ffde88':'#ff9cca');}
+  cloudShape(0,-44,1,fill);oval(0,-36,58,43,fill);path([[-12,-94],[0,-123],[16,-99]],'#ffe48c');
+ }else if(k==='jelly'||k==='wave'){
+  c.beginPath();c.moveTo(-66,2);c.quadraticCurveTo(-74,-82,-36,-102);c.quadraticCurveTo(8,-130,46,-85);c.quadraticCurveTo(80,-45,72,0);c.quadraticCurveTo(30,-15,0,2);c.quadraticCurveTo(-34,-8,-66,2);c.fillStyle=fill;c.fill();
+  for(let i=-2;i<=2;i++){let xx=i*26;oval(xx,-3+Math.sin(t*4+i)*4,17,12,l.tone);}
+ }else if(k==='octopus'||k==='angler'){
+  for(let i=0;i<6;i++){let xx=-44+i*18;line([[xx,-15],[xx+(i-3)*7,8],[xx+(i-3)*13,17+Math.sin(t*4+i)*9]],l.skin,14);oval(xx+(i-3)*13,17,7,7,'#ffe4cd');}
+  oval(0,-42,60,54,fill);
+  if(k==='angler'){line([[10,-95],[32,-128],[62,-115]],l.tone,7);glow(62,-108,34,'#fff3b0a0');oval(62,-110,13,13,'#fff4aa');}
+ }else if(k==='crystal'){
+  path([[-64,1],[-79,-43],[-42,-102],[0,-131],[48,-100],[79,-44],[58,1]],fill);
+  path([[0,-131],[48,-100],[79,-44],[58,1],[9,-4]],'#a578e1aa');path([[-42,-102],[-79,-43],[-64,1],[-20,-9]],'#d9faff7a');
+  for(let i of [-52,52])path([[i-19,-95],[i,-130],[i+19,-96]],'#bdf8ff');
+ }else {
+  oval(0,-50,64,59,fill);path([[-57,-98],[-52,-132],[-24,-112],[0,-143],[25,-111],[53,-132],[60,-98]],'#ffe484');box(-58,-100,116,14,5,'#ffad78');star(0,-116,13,'#fff7b2');line([[-48,-44],[-88,-66]],l.skin,17);line([[48,-44],[88,-66]],l.skin,17);oval(-28,3,25,11,'#c678ba');oval(28,3,25,11,'#c678ba');
+ }
+ oval(-22,-55,19,23,'#fffdf3');oval(23,-55,19,23,'#fffdf3');oval(-19,-50,7,9,'#37254b');oval(26,-50,7,9,'#37254b');oval(-17,-53,2.4,2.4,'#fff');oval(28,-53,2.4,2.4,'#fff');
+ oval(-40,-31,10,4,'#ff98ba');oval(41,-31,10,4,'#ff98ba');line([[-14,-28],[0,-21],[14,-28]],'#51365c',4);star(0,-79,9,'#ffe6a4');
+ c.restore();
+}
+function climbingFrame(x,y,t,col){
+ box(x-56,y-188,112,188,12,'#8051a7aa');
+ for(let i=0;i<6;i++)line([[x-46,y-17-i*31],[x+46,y-17-i*31]],i%2?'#9df4df':'#ffce94',7);
+ line([[x-48,y],[x-48,y-184]],'#fcbbd8',9);line([[x+48,y],[x+48,y-184]],'#fcbbd8',9);
+ line([[x-52,y-183],[x,y-213],[x+52,y-183]],'#ffe0a2',7);glow(x,y-209,36,'#ffe79d80');star(x,y-209,16,col);
+}
+function dreamHazard(ev,x,y,t,l){
+ const id=ev.id;
+ if(id==='climb'){climbingFrame(x,y,t,'#fff0aa');return;}
+ if(id==='lane'){
+  const glowColor='#fff0a46e';
+  glow(x,y-18,54,glowColor);c.beginPath();c.arc(x,y-30,39,0,Math.PI*2);c.lineWidth=6;c.strokeStyle='#fff0a9';c.stroke();star(x,y-30,17,'#ffe485');return;
+ }
+ if(id==='boost'||id==='windring'||id==='current'||id==='sail'||id==='rainbow'){
+  for(let i=0;i<4;i++){star(x+i*18-33,y-50+Math.sin(i)*13,10,'#ffedab');line([[x+i*18-47,y-52],[x+i*18-37,y-51]],'#fff3e1',3);} 
+  if(id==='sail')path([[x-20,y-12],[x-20,y-99],[x+42,y-12]],'#fff0b0aa');
+  if(id==='windring'){c.beginPath();c.ellipse(x,y-45,38,53,0,0,Math.PI*2);c.lineWidth=5;c.strokeStyle='#fff0b2';c.stroke();}
+  return;
+ }
+ if(id==='ramp'||id==='wave'||id==='loop'||id==='pearl'||id==='mushroom'){
+  if(id==='ramp'){path([[x-54,y],[x+49,y-64],[x+49,y]],'#ffc48a');line([[x-54,y-3],[x+49,y-67]],'#fff1b2',5);}
+  if(id==='wave'){c.beginPath();c.moveTo(x-57,y+6);c.quadraticCurveTo(x-26,y-80,x+19,y-61);c.quadraticCurveTo(x-12,y-30,x+55,y+6);c.fillStyle='#87dbf1';c.fill();line([[x-24,y-49],[x-3,y-66],[x+19,y-61]],'#e6ffff',6);}
+  if(id==='loop')cloudShape(x,y-15,.72,'#e7d6fb');
+  if(id==='pearl'){oval(x,y-35,40,29,'#ea9ebe');oval(x,y-30,31,20,'#f8dcdd');shine(x,y-36,17);}
+  if(id==='mushroom'){line([[x,y],[x,y-52]],'#d8e6ab',18);oval(x,y-57,48,25,'#fe98c5');for(let i=-1;i<=1;i++)oval(x+i*26,y-61,9,6,'#fff0b8');}
+  return;
+ }
+ if(id==='cone'||id==='cloud'||id==='jellyfish'||id==='buoy'||id==='goo'){
+  if(id==='cone'){for(let i=0;i<3;i++){let xx=x-31+i*30;path([[xx-17,y],[xx,y-41],[xx+17,y]],'#ffb480');line([[xx-10,y-15],[xx+10,y-15]],'#fff2ad',5);}}
+  if(id==='cloud')cloudShape(x,y-56,.55,'#ddceff');
+  if(id==='jellyfish'){oval(x,y-49,34,23,'#ff9cd7');for(let i=-2;i<=2;i++){line([[x+i*11,y-34],[x+i*12+Math.sin(t*5+i)*6,y+3]],'#ffd2ea',6);}}
+  if(id==='buoy'){oval(x,y-12,31,16,'#ffb779');box(x-12,y-56,24,46,8,'#fff0ac');box(x-12,y-42,24,13,4,'#f091af');oval(x,y-58,13,10,'#ffcf91');}
+  if(id==='goo'){for(let i=-1;i<=1;i++){oval(x+i*26,y-30+Math.sin(t*4+i)*5,24,25,'#b6f3a5');oval(x+i*26-7,y-42,6,4,'#f7ffd0');}}
+  return;
+ }
+ obstacle(id,x,t,l);
+}
+function drawDream(){
+ const l=levels[r.level],m=movement(r.level),t=reduced?0:clock/1000,d=reduced?r.elapsed*.024:r.distance;
+ scenery(l,d,t,r.level);
+ if(!playing||paused||reduced)viewLane=r.lane;else viewLane+=(r.lane-viewLane)*.23;
+ const y=steered(r.level)?laneY(r.level,viewLane):G-4;
+ const next=activeEvent(r),events=patterns[r.level],bossRange=events.findIndex(e=>e.id==='boss');
+ const b=next?.id==='boss',nearBoss=bossRange>=0&&r.elapsed>events[bossRange].at-4500;
+ if(nearBoss){
+  const by=steered(r.level)?laneY(r.level,b&&next.lane!==null&&r.mode!=='easy'?next.lane:r.lane):G;
+  dreamMonster(805,by,l,t,r.level);
+  // Boss meter always reflects actual hits required.
+  box(692,24,238,57,15,'#272048df');c.textAlign='center';c.fillStyle='#ffeab9';c.font='900 17px system-ui';c.fillText(lang==='en'?l.monsterEn:l.monster,811,44);
+  const need=r.mode==='easy'?1:bossNeed(r.level);for(let i=0;i<need;i++)star(811+(i-(need-1)/2)*28,64,9,i<r.bossHits?'#ffe270':'#866f9d');c.textAlign='left';
+ }
+ for(let i=r.mark;i<Math.min(r.mark+3,events.length);i++){
+  const ev=events[i],eta=ev.at-r.elapsed;if(eta>4600)break;
+  const x=ev.id==='boss'?805:Math.max(207,252+eta*.158);
+  const targetY=steered(r.level)?laneY(r.level,ev.lane??r.lane):G;
+  if(ev.id!=='boss'&&!(ev.id==='climb'&&r.phase==='climb'))dreamHazard(ev,x,targetY,t,l);
+  if(i===r.mark){
+   if(ev.lane!==null&&ev.lane!==undefined&&steered(r.level)&&!(ev.id==='boss'&&r.mode==='easy')){
+    const ly=laneY(r.level,ev.lane);
+    c.fillStyle='#ffeca230';c.fillRect(85,ly-51,840,65);line([[86,ly+9],[925,ly+9]],'#fff0adbd',3);
+    const arrow=ev.lane<r.lane?'▲':ev.lane>r.lane?'▼':'✓';box(35,ly-60,47,45,13,'#fff1a8');c.textAlign='center';c.font='900 25px system-ui';c.fillStyle='#28213c';c.fillText(arrow,59,ly-29);c.textAlign='left';
+   }
+   const icon=ev.action==='climb'?'🪜':ev.action==='lane'?'✨':{jump:'↑',dash:'⚡',bubble:'🫧'}[ev.action];
+   const xx=Math.min(676,Math.max(78,x)),yy=Math.min(94,Math.max(30,targetY-135));
+   box(xx-34,yy,68,42,18,inReach(r)?'#ffefab':'#272048e9');c.textAlign='center';c.font='900 26px system-ui';c.fillStyle=inReach(r)?'#28213f':'#fff1c8';c.fillText(icon,xx,yy+31);c.textAlign='left';
+  }
+ }
+ const p=fx?clamp((clock-fx.start)/fx.duration,0,1):1,active=fx&&p<1;
+ const sprint=r.elapsed<r.dashUntil&&r.phase==='run';
+ const bump=active&&fx.action==='jump'&&!reduced?Math.sin(p*Math.PI)*(m==='run'?93:m==='boat'?46:36):0;
+ const dx=sprint&&!reduced?23:0;
+ if(sprint&&!reduced)for(let i=0;i<5;i++)line([[42+i*12-(t*125%30),y-13-i*7],[82+i*12-(t*125%30),y-13-i*7]],'#ffeea9aa',3);
+ if(r.phase==='climb'){
+  climbingFrame(185,G,t,r.climb.got?'#c4f6db':'#fff3ae');
+  girl(185,G-(r.climb.height/r.climb.top)*164,t,true);
+  box(305,112,270,77,18,'#2c2148ef');c.textAlign='center';c.font='900 22px system-ui';c.fillStyle='#ffe9b2';c.fillText(r.climb.got?(lang==='en'?'Climb down!':'Klim omlaag!'):(lang==='en'?'Climb up!':'Klim omhoog!'),440,145);
+  c.fillStyle='#fff';c.font='800 16px system-ui';c.fillText(r.climb.got?'★   ▼ ▼':'▲ ▲   ★',440,171);c.textAlign='left';
+  if(r.mode==='adventure'){box(305,194,270,8,4,'#63517d');box(305,194,270*clamp((r.climb.deadline-r.age)/(r.level<10?6500:5000),0,1),8,4,'#ffdea4');}
+ }else if(m==='run')girl(185+dx,y-bump+Math.sin(t*16)*2,t,bump>0);
+ else vehicle(m,185+dx,y,t,bump);
+ for(const pr of projectiles){const a=clamp((clock-pr.start)/pr.duration,0,1),xx=232+a*pr.dx,yy=pr.y-(Math.sin(a*Math.PI)*22+a*25);shine(xx,yy,13+a*12);if(!reduced){shine(xx-26,yy+11,7);shine(xx-44,yy+4,4);}}
+ if(m==='swim'){
+  box(25,22,150,33,12,'#233a66da');oval(43,38,8,8,'#caf8ff');box(59,31,103,13,6,'#375273');box(59,31,103*r.air/100,13,6,'#abf7ec');
+ }
+ if(r.last?.hit&&clock-r.last.age<500&&!reduced){const q=(clock-r.last.age)/500,xx=r.last.id==='boss'?805:275;for(let i=0;i<7;i++){const a=i*Math.PI*2/7;star(xx+Math.cos(a)*(10+q*65),y-55+Math.sin(a)*(10+q*65),2+(1-q)*9,'#ffe899');}}
+}
+
 'use strict';
 const $=id=>document.getElementById(id);
 const cv=$('world'), c=cv.getContext('2d'), W=cv.width,H=cv.height,G=392;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SAVE='myra-fles-runner-v2';
 let unlocked=0;
-try{unlocked=Math.min(5,Math.max(0,Number(localStorage.getItem(SAVE))||0));}catch{}
+try{unlocked=Math.min(levels.length,Math.max(0,Number(localStorage.getItem(SAVE))||0));}catch{}
 let mode='adventure',r=route(), playing=false, paused=false, last=0, clock=0, fx=null, projectiles=[],shown=-1,hint='',nextAction=null,lastShown=null;
 const rnd=n=>{const x=Math.sin(n*387.19+190)*43758.5453;return x-Math.floor(x);};
 function oval(x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);c.fillStyle=col;c.fill();}
@@ -248,6 +616,7 @@ function obstacle(type,x,t,l){
  monster(x,y,l,t,r.level);
 }
 function draw(){
+ if(r.level>=5){drawDream();return;}
  const l=levels[r.level],t=reduced?0:clock/1000,d=reduced?r.elapsed*.024:r.distance;
  landscape(l,d,t,r.level);
  const next=activeEvent(r);
@@ -300,7 +669,25 @@ const english={
  'Probeer deze wereld opnieuw':'Try this world again','Geen hartjes meer. Je begint deze wereld opnieuw.':'Out of hearts. Start this world again.',
  'Het monster is nog niet gevangen. Probeer het nog een keer!':'The monster got away. Try again!',
  'Opnieuw':'Retry','Goed geraakt!':'Nice hit!','Tijd voor het laatste monster!':'Here comes the boss!',
- 'Vijf werelden, vijf uitdagingen. Sprint, spring en blaas bellen!':'Five worlds. Dash, jump and blow bubbles!',
+ 'Vijftien werelden! Vijf avonturen en tien Bibi Droommonsters.':'Fifteen worlds! Five adventures and ten Bibi Dream Monsters.',
+ 'Je bent in Bibi’s droom!':'You are in Bibi’s dream!',
+ 'Stuur naar de lichtjes en gebruik de knoppen.':'Steer towards the glowing rings and use your buttons.',
+ 'Kies de lichtgevende baan.':'Choose the glowing lane.',
+ 'Vlieg op de hoogte van de lichtjes.':'Fly at the height of the glowing ring.',
+ 'Zwem naar de lichtjes. Pak luchtparels!':'Swim towards the light. Collect air pearls!',
+ 'Vaar naar de lichtjes. Spring over golven!':'Sail towards the light. Hop over waves!',
+ 'Stuur naar het monster en blaas bellen!':'Steer to the monster and blow bubbles!',
+ 'Blijf op de lichtgevende baan!':'Stay in the glowing lane!',
+ 'Tijd voor Bibi!':'Time for Bibi!',
+ 'Klim omhoog!':'Climb up!', 'Ster gepakt! Klim omlaag!':'Star collected! Climb down!',
+ 'Je hebt alle vijftien werelden gehaald, ook de Bibi-droom!':'You completed all fifteen worlds, including Bibi’s dream!',
+ 'Je hebt drie hartjes. Verlies je ze allemaal, dan begin je deze wereld opnieuw.':'You have three hearts. Lose them all and restart this world.',
+ 'Myra rijdt verder!':'Myra drives on!', 'Myra vliegt verder!':'Myra flies on!', 'Myra zwemt verder!':'Myra swims on!', 'Myra vaart verder!':'Myra sails on!',
+ 'Bibi’s Droommonsters':'Bibi Dream Monsters',
+ 'Kies een baan met links en spring of blaas bellen met rechts.':'Steer with your left hand; jump or blow bubbles with your right hand.',
+ 'Kies een vrije wereld. De volgende gaat open als je wint!':'Pick an unlocked world. The next one opens when you win!',
+ 'Oefen in elke wereld. Avontuur speelt werelden op volgorde vrij.':'Practice in any world. Adventure unlocks worlds in order.',
+
  'Pak je volgende uitdaging!':'Get ready for the next challenge!',
  'Wereld uitgespeeld!':'World complete!','Rustig oefenen':'Easy practice',
 
@@ -314,13 +701,26 @@ const english={
  'Daar gaat Myra!':'Here goes Myra!','Even pauze':'Taking a break','Het avontuur wacht op je.':'The adventure can wait.','Verder':'Keep going','Werelden':'Worlds',
  'Bijna! Tik op Vlieg hoger.':'Almost! Tap Fly higher.','Bijna! Tik op Spring.':'Almost! Tap Jump.','Bijna! Tik op Bellen.':'Almost! Tap Bubbles.',
  'Hoera! Myra vliegt op Blacky.':'Hooray! Myra is riding Blacky.','Goed gedaan!':'Well done!',
- 'Hoera, Myra! Alle werelden zijn gehaald!':'Hooray, Myra! You finished all five worlds!','Alle zes sterren gevonden!':'You found all six stars!',
- 'Hoera, Myra!':'Hooray, Myra!','Wereld uitgespeeld!':'World complete!','Je bent langs alle monsters gekomen. Blacky zwaait je uit!':'You made it past every monster. Blacky waves goodbye!',
+ 'Hoera, Myra! Alle werelden zijn gehaald!':'Hooray, Myra! You finished all fifteen worlds!','Alle zes sterren gevonden!':'You found all six stars!',
+ 'Hoera, Myra!':'Hooray, Myra!','Wereld uitgespeeld!':'World complete!','Je hebt alle vijftien werelden gehaald, ook de Bibi-droom!':'You completed all fifteen worlds, including Bibi’s dream!',
  'Volgende wereld is klaar om te spelen.':'The next world is ready to play.','Opnieuw spelen':'Play again','Volgende wereld':'Next world','Blacky vliegt verder!':'Blacky flies on!','Myra rent verder!':'Myra runs on!'
 };
 let lang='nl', overlayCopy=null;
 try{if(localStorage.getItem('myra-lang')==='en')lang='en';if(localStorage.getItem('myra-run-mode')==='easy')mode='easy';audio.music=localStorage.getItem('myra-run-music')!=='off';audio.sfx=localStorage.getItem('myra-run-sfx')!=='off';}catch{}
+for(const l of levels){if(l.en)english[l.name]=l.en;if(l.monsterEn)english[l.monster]=l.monsterEn;}
+for(const g of Object.values(gates))if(g.en)english[g.title]=g.en;
 const tr=text=>lang==='en'?(english[text]||text):text;
+const movementText={drive:'Myra rijdt verder!',fly:'Myra vliegt verder!',run:'Myra rent verder!',swim:'Myra zwemt verder!',boat:'Myra vaart verder!'};
+function gatePrompt(ev=activeEvent(r)){
+ if(!ev)return movementText[movement(r.level)];
+ if(ev.id==='climb'&&r.phase==='climb')return r.climb.got?'Ster gepakt! Klim omlaag!':'Klim omhoog!';
+ if(ev.id==='lane'){
+  const modeName=movement(r.level);
+  return {drive:'Kies de lichtgevende baan.',fly:'Vlieg op de hoogte van de lichtjes.',swim:'Zwem naar de lichtjes. Pak luchtparels!',boat:'Vaar naar de lichtjes. Spring over golven!'}[modeName]||'Blijf op de lichtgevende baan!';
+ }
+ if(ev.id==='boss'&&r.mode!=='easy'&&steered(r.level)&&ev.lane!==r.lane)return 'Stuur naar het monster en blaas bellen!';
+ return gates[ev.id].title;
+}
 function showCardCopy(){
  if(!overlayCopy)return;
  const [title,text,label,alt]=overlayCopy;
@@ -341,7 +741,10 @@ function localize(){
  $('effects').title=lang==='en'?'Toggle effects':'Geluidseffecten aan of uit';
 
  for(const [id,key] of [['brand','MYRA’S SPELLETJES'],['gameTitle','Myra en het Flessenmonster'],['foot','Myra rent vanzelf. Kies de actie als de hindernis dichtbij komt.']])$(id).textContent=tr(key);
- document.title=tr('Myra en het Flessenmonster');
+ document.title=tr('Myra en het Flessenmonster')+' · '+tr('Bibi’s Droommonsters');
+ $('leftHand').textContent=lang==='en'?'LEFT HAND':'LINKERHAND';
+ $('rightHand').textContent=lang==='en'?'RIGHT HAND':'RECHTERHAND';
+ $('rotateTip').textContent=lang==='en'?'↻ Turn your phone for more room':'↻ Draai je telefoon voor meer ruimte';
  $('say').textContent=lang==='en'?'🔊 Listen':'🔊 Luister';
  $('say').setAttribute('aria-label',lang==='en'?'Read the instruction aloud':'Lees de opdracht voor');
  $('pause').textContent=lang==='en'?'⏸ Pause':'⏸ Pauze';
@@ -360,9 +763,11 @@ function voice(){
 function listLevels(){
  const list=$('stages');list.replaceChildren();
  levels.forEach((l,i)=>{
-  const b=document.createElement('button');b.type='button';b.textContent=l.tag;
-  b.setAttribute('aria-label',(i+1)+'. '+tr(l.name)+(i>unlocked?(lang==='en'?' (locked)':' (op slot)'):''));
-  b.title=tr(l.name);b.disabled=i>unlocked;b.onclick=()=>begin(i);list.append(b);
+  const b=document.createElement('button');b.type='button';const icon=document.createElement('span');icon.textContent=l.tag;const num=document.createElement('span');num.className='stage-num';num.textContent=String(i+1)+(i>unlocked?' 🔒':'');b.append(icon,num);
+  if(i>=5)b.classList.add('dream');
+  const locked=i>unlocked&&mode!=='easy';num.textContent=String(i+1)+(locked?' 🔒':'');
+  b.setAttribute('aria-label',(i+1)+'. '+tr(l.name)+(locked?(lang==='en'?' (locked)':' (op slot)'):''));
+  b.title=tr(l.name);b.disabled=locked;b.onclick=()=>begin(i);list.append(b);
  });
 }
 function card(title,text,label,fn,alt,altFn,map=false){
@@ -372,34 +777,49 @@ function card(title,text,label,fn,alt,altFn,map=false){
  $('stages').hidden=!map;if(map)listLevels();
 }
 function menu(){
- playing=false;paused=false;r=route(Math.min(unlocked,4),mode);fx=null;projectiles=[];soundMix(false);
- const resume=unlocked>0&&unlocked<5;
- card('Klaar voor avontuur?','Vijf werelden, vijf uitdagingen. Sprint, spring en blaas bellen!',
+ playing=false;paused=false;r=route(Math.min(unlocked,levels.length-1),mode);fx=null;projectiles=[];soundMix(false);
+ const resume=unlocked>0&&unlocked<levels.length;
+ card('Klaar voor avontuur?',mode==='easy'?'Oefen in elke wereld. Avontuur speelt werelden op volgorde vrij.':'Vijftien werelden! Vijf avonturen en tien Bibi Droommonsters.',
   resume?'Verder spelen':'Start!',()=>begin(resume?unlocked:0),null,null,true);
  setHint('Tik op Start of kies een wereld.');sync();
 }
 function begin(i){
- soundStart();r=route(i,mode);playing=true;paused=false;last=0;clock=0;fx=null;shown=-1;lastShown=null;projectiles=[];audio.beat=0;soundMix(true);
- $('overlay').hidden=true;setHint('Daar gaat Myra!');sync();
+ soundStart();r=route(i,mode);viewLane=1;playing=true;paused=false;last=0;clock=0;fx=null;shown=-1;lastShown=null;projectiles=[];audio.beat=0;soundMix(true);
+ $('overlay').hidden=true;document.activeElement?.blur?.();setHint(i>=5?'Je bent in Bibi’s droom!':'Daar gaat Myra!');sync();
 }
 function setHint(value){if(value!==hint){hint=value;$('prompt').textContent=tr(value);}}
 function sync(){
  const l=levels[r.level], g=currentGate(r), isGate=playing&&!paused&&inReach(r)&&!!g;
- $('levelLabel').textContent=(r.level+1)+'/5 '+tr(l.name);
+ $('levelLabel').textContent=(r.level+1)+'/'+levels.length+' '+tr(l.name);
  $('stars').textContent='⭐ '+r.stars+'/'+totalFor(r.level);
  $('hearts').textContent=r.mode==='easy'?'♡':('♥'.repeat(Math.max(0,r.hearts)));
  $('hearts').setAttribute('aria-label',(lang==='en'?'Hearts: ':'Hartjes: ')+(r.mode==='easy'?'∞':r.hearts));
+ const ev=activeEvent(r),st=steered(r.level),cl=climbable(r.level),climbing=r.phase==='climb',needsLane=!!ev&&ev.lane!==null&&ev.lane!==undefined&&st&&ev.lane!==r.lane;
+ $('steer').hidden=!(st||cl);
  $('dash').classList.toggle('ready',isGate&&g.action==='dash');
- const pct=Math.min(100,Math.floor(r.elapsed/ROUTE*100));
+ $('up').classList.toggle('ready',(isGate&&needsLane&&ev.lane<r.lane)||(climbing&&!r.climb.got));
+ $('down').classList.toggle('ready',(isGate&&needsLane&&ev.lane>r.lane)||(climbing&&r.climb.got));
+ $('up').disabled=$('down').disabled=!playing||paused||!(st||climbing);
+ const m=movement(r.level),labels={
+  drive:['▲ Baan op ','▼ Baan af ','⚡ Gas ','↑ Schans ','▲ Lane up ','▼ Lane down ','⚡ Boost ','↑ Ramp '],
+  fly:['▲ Stijg ','▼ Daal ','⚡ Turbo ','↑ Zweef ','▲ Climb ','▼ Descend ','⚡ Turbo ','↑ Glide '],
+  swim:['▲ Omhoog ','▼ Duik ','⚡ Zwem snel ','↑ Luchtparel ','▲ Surface ','▼ Dive ','⚡ Swim fast ','↑ Air pearl '],
+  boat:['▲ Stuur op ','▼ Stuur af ','⚡ Zeil ','↑ Golfhop ','▲ Steer up ','▼ Steer down ','⚡ Sail ','↑ Wave hop '],
+  run:['▲ Omhoog ','▼ Omlaag ','⚡ Sprint ',r.riding?'↑ Vlieg hoger ':'↑ Spring ','▲ Up ','▼ Down ','⚡ Dash ',r.riding?'↑ Fly higher ':'↑ Jump ']
+ }[m];
+ const offset=lang==='en'?4:0;if(cl){labels[0]='▲ Klim ';labels[1]='▼ Omlaag ';labels[4]='▲ Climb ';labels[5]='▼ Down ';}
+ for(const [j,id] of ['up','down','dash','jump'].entries())$(id).firstChild.nodeValue=labels[j+offset];
+ $('jump').querySelector('small').textContent=st||cl?'Space':lang==='en'?'Space / ↑':'Spatie / ↑';
+ $('foot').textContent=tr(st?'Kies een baan met links en spring of blaas bellen met rechts.':'Myra rent vanzelf. Kies de actie als de hindernis dichtbij komt.');
+ $('gameTitle').textContent=tr(r.level>=5?'Bibi’s Droommonsters':'Myra en het Flessenmonster');
+ const pct=Math.min(100,Math.floor(r.elapsed/durationFor(r.level)*100));
  $('progress').style.width=pct+'%';
  $('progressBar').setAttribute('aria-valuenow',String(pct));
  $('jump').classList.toggle('ready',isGate&&g.action==='jump');
- $('bubble').classList.toggle('ready',isGate&&g.action==='bubble');
+ $('bubble').classList.toggle('ready',isGate&&g.action==='bubble'&&!needsLane);
  $('dash').disabled=$('jump').disabled=$('bubble').disabled=!playing||paused;
  $('pause').disabled=!playing||paused;
- const fly=r.riding;
- const label=lang==='en'?(fly?'↑ Fly higher ':'↑ Jump '):(fly?'↑ Vlieg hoger ':'↑ Spring ');
- if($('jump').firstChild.nodeValue!==label)$('jump').firstChild.nodeValue=label;
+
 }
 function togglePause(){
  if(!playing)return;
@@ -411,28 +831,28 @@ function togglePause(){
 function action(k){
  if(!playing||paused)return;
  soundStart();
- const ev=activeEvent(r),valid=attempt(r,k);
+ const ev=activeEvent(r),oldLane=r.lane,oldClimb=r.climb?.height,valid=attempt(r,k);
  if(k==='jump')fx={action:k,start:clock,duration:640};
  if(k==='bubble'){
-  const pr={start:clock,duration:valid?750:590,dx:valid&&ev.id==='boss'?556:440,y:r.riding?G-166:G-75};
+  const pr={start:clock,duration:valid?750:590,dx:valid&&ev.id==='boss'?556:440,y:r.level>=5&&steered(r.level)?laneY(r.level,r.lane)-55:r.riding?G-166:G-75};
   projectiles.push(pr);if(projectiles.length>9)projectiles.shift();
  }
- sfx(k);
+ if(k==='up'||k==='down'){if(oldLane!==r.lane||oldClimb!==r.climb?.height)sfx('steer');}else sfx(k);
  if(valid){sfx(ev.id==='ride'?'ride':'hit');setHint(ev.id==='ride'?'Hoera! Myra vliegt op Blacky.':'Goed geraakt!');}
- else if(r.phase==='gate'){setHint(currentGate(r).title);}
+ else if(r.phase==='gate'||r.phase==='climb'||((k==='up'||k==='down')&&inReach(r))){setHint(gatePrompt());}
  sync();
 }
 function finish(){
  playing=false;soundMix(false);
- const failed=r.phase==='failed', lastStage=r.level===4;
+ const failed=r.phase==='failed', lastStage=r.level===levels.length-1;
  if(failed){
   const why=r.hearts?'Het monster is nog niet gevangen. Probeer het nog een keer!':'Geen hartjes meer. Je begint deze wereld opnieuw.';
   setHint(why);card('Probeer deze wereld opnieuw',why,'Opnieuw',()=>begin(r.level),'Werelden',menu);
  } else{
-  sfx('finish');unlocked=Math.max(unlocked,r.level+1);
+  sfx('finish');if(r.level<=unlocked)unlocked=Math.max(unlocked,r.level+1);
   try{localStorage.setItem(SAVE,String(unlocked));}catch{}
   setHint(lastStage?'Hoera, Myra! Alle werelden zijn gehaald!':'Goed gedaan!');
-  card(lastStage?'Hoera, Myra!':'Wereld uitgespeeld!',lastStage?'Je bent langs alle monsters gekomen. Blacky zwaait je uit!':'Volgende wereld is klaar om te spelen.',
+  card(lastStage?'Hoera, Myra!':'Wereld uitgespeeld!',lastStage?'Je hebt alle vijftien werelden gehaald, ook de Bibi-droom!':'Volgende wereld is klaar om te spelen.',
   lastStage?'Opnieuw spelen':'Volgende wereld',()=>lastStage?begin(0):begin(r.level+1),'Werelden',menu);
  }
  sync();
@@ -444,15 +864,16 @@ function loop(ts){
   projectiles=projectiles.filter(pr=>clock-pr.start<pr.duration);
   if(r.last&&r.last!==lastShown){
    lastShown=r.last;
-   if(!r.last.hit){sfx('miss');setHint('Een hartje kwijt. Probeer de volgende!');}
+   if(!r.last.hit){sfx('miss');setHint('Een hartje kwijt. Probeer de volgende!');}else if(r.last.id==='lane'){sfx('hit');setHint('Goed gedaan!');}
   }
   if(r.phase==='done'||r.phase==='failed')finish();
   else{
    const ev=activeEvent(r), isReady=inReach(r);
-   if(isReady&&shown!==r.mark){shown=r.mark;setHint(currentGate(r).title);}
-   if(!isReady&&ev&&ev.at-r.elapsed<3400&&ev.at-r.elapsed>1850){setHint(currentGate(r).title);}
-   if(!isReady&&(!ev||ev.at-r.elapsed>=3400)&&(!r.last||r.age-r.last.age>900))setHint(r.riding?'Blacky vliegt verder!':'Myra rent verder!');
-   const pc=Math.min(100,Math.floor(r.elapsed/ROUTE*100));
+   if(r.phase==='climb')setHint(gatePrompt(ev));
+   else if(isReady&&shown!==r.mark){shown=r.mark;setHint(gatePrompt(ev));}
+   if(!isReady&&ev&&ev.at-r.elapsed<3400&&ev.at-r.elapsed>1850){setHint(gatePrompt(ev));}
+   if(!isReady&&(!ev||ev.at-r.elapsed>=3400)&&(!r.last||r.age-r.last.age>900))setHint(r.riding?'Blacky vliegt verder!':movementText[movement(r.level)]);
+   const pc=Math.min(100,Math.floor(r.elapsed/durationFor(r.level)*100));
    const signature=r.mark+':'+r.phase+':'+isReady;
    if($('progress').style.width!==pc+'%'||nextAction!==signature){nextAction=signature;sync();}
   }
@@ -460,7 +881,15 @@ function loop(ts){
  if(!document.hidden)draw();
  requestAnimationFrame(loop);
 }
-for(const k of ['jump','dash','bubble'])$(k).onclick=()=>action(k);
+// Immediate independent pointer input (including simultaneous two-thumb actions).
+// Click-only assistive technology still activates the control without double firing.
+for(const k of ['jump','dash','bubble','up','down']){
+ const btn=$(k);
+ btn.addEventListener('pointerdown',e=>{if(btn.disabled||e.button!==0)return;e.preventDefault();try{btn.setPointerCapture(e.pointerId);}catch{}btn.classList.add('held');action(k);});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(type,()=>btn.classList.remove('held'));
+ btn.addEventListener('click',e=>{if(!e.detail)action(k);});
+}
+
 $('pause').onclick=togglePause;$('say').onclick=voice;
 for(const [id,key] of [['music','music'],['effects','sfx']])$(id).onclick=()=>{
  soundStart();audio[key]=!audio[key];$(id).setAttribute('aria-pressed',String(audio[key]));
@@ -469,7 +898,7 @@ for(const [id,key] of [['music','music'],['effects','sfx']])$(id).onclick=()=>{
 };
 $('mode').onchange=()=>{
  mode=$('mode').value;try{localStorage.setItem('myra-run-mode',mode);}catch{}
- if(playing){r.mode=mode;if(r.phase==='gate'&&mode==='adventure')r.phase='run';sync();}
+ if(playing){r.mode=mode;if(r.phase==='gate'&&mode==='adventure')r.phase='run';document.activeElement?.blur?.();sync();}
  else if($('stages').hidden){r.mode=mode;sync();}
  else menu();
 };
@@ -479,11 +908,16 @@ document.addEventListener('keydown',e=>{
  if(e.code==='Escape'){e.preventDefault();togglePause();return;}
  if(e.target.closest?.('select,input,textarea'))return;
  if(!playing&&!$('overlay').hidden&&e.code==='Enter'&&!e.target.closest?.('button')){e.preventDefault();$('primary').click();return;}
- const k=['Space','ArrowUp','KeyW','KeyZ'].includes(e.code)?'jump':['ArrowRight','ShiftLeft','ShiftRight','KeyD'].includes(e.code)?'dash':['KeyB','KeyX'].includes(e.code)?'bubble':null;
+ const s=steered(r.level)||r.phase==='climb';
+ const k=s&&['ArrowUp','KeyW','KeyA','ArrowLeft'].includes(e.code)?'up':s&&['ArrowDown','KeyS'].includes(e.code)?'down':['Space','ArrowUp','KeyW','KeyZ'].includes(e.code)?'jump':['ArrowRight','ShiftLeft','ShiftRight','KeyD'].includes(e.code)?'dash':['KeyB','KeyX'].includes(e.code)?'bubble':null;
  if(playing&&!paused&&k){e.preventDefault();action(k);}
 });
 document.addEventListener('visibilitychange',()=>{last=0;soundMix(playing&&!paused&&!document.hidden);});
-$('lang').onchange=()=>{lang=$('lang').value;try{localStorage.setItem('myra-lang',lang);}catch{}if('speechSynthesis' in window)speechSynthesis.cancel();localize();};
+$('lang').onchange=()=>{lang=$('lang').value;try{localStorage.setItem('myra-lang',lang);}catch{}if('speechSynthesis' in window)speechSynthesis.cancel();document.activeElement?.blur?.();localize();};
 menu();localize();requestAnimationFrame(loop);
 
+</script><script>
+// Opened from its own home screen icon: there is no arcade to go back to.
+if(new URLSearchParams(location.search).has('app'))document.getElementById('home').hidden=true;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 </script></body></html>

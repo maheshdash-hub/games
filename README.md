@@ -11,7 +11,7 @@ mygames/
 │   ├── robo-chomp/
 │   │   └── index.html         → Robo Chomp! (15 levels · 3 worlds)
 │   └── myra-flessenmonster/
-│       └── index.html         → Myra en het Flessenmonster (5 adventures)
+│       └── index.html         → Myra en het Flessenmonster (15 adventures)
 ├── vercel.json                → clean URLs
 └── README.md
 ```
@@ -46,6 +46,12 @@ npx serve .
 
 1. Drop it at `games/<name>/index.html` (self-contained HTML works best).
 2. Duplicate a tile in `index.html` and point its PLAY button at `games/<name>/`.
+
+## Install as an app
+
+- `manifest.webmanifest` + `icons/` make the arcade installable; `games/myra-flessenmonster/` has its own pair for a separate icon.
+- `sw.js` keeps every game linked from the home page playable offline. Online, the newest version always loads.
+- When replacing Myra's `index.html` with a new build, keep its manifest/icon tags, the `#home` link and the last script block.
 
 ## Notes
 
