@@ -1,0 +1,489 @@
+<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201432"><title>Myra en het Flessenmonster</title>
+<style>
+*{box-sizing:border-box}html{background:#211334;color-scheme:dark}body{margin:0;color:#fff4fb;font:600 1rem/1.35 system-ui,sans-serif;background:radial-gradient(ellipse at 42% 0%,#50347b 0%,#25163d 48%,#171125 100%);min-height:100svh}button{font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px;border:0;border-radius:.85rem;padding:.53rem .75rem;color:#291c43;background:#ebd9ff}button:focus-visible{outline:3px dashed #fff;outline-offset:3px}button[hidden],[hidden]{display:none!important}.shell{width:min(100%,64rem);margin:auto;padding:clamp(.65rem,2.4vw,1.4rem)}header{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap}.brand{color:#ffd0ea;letter-spacing:.13em;font-weight:900;font-size:.81rem}header div{display:flex;gap:.4rem;flex-wrap:wrap}header button,header select{font-size:.82rem}header select{min-height:44px;background:#ffe4a9;color:#291c43;border:0;border-radius:.85rem;padding:.45rem;font-weight:800;max-width:7rem}h1{font-size:clamp(1.45rem,5vw,2.85rem);line-height:1.04;margin:.48rem 0 .6rem;font-weight:950;letter-spacing:-.04em}.hud{display:flex;gap:.53rem;align-items:center;justify-content:space-between;color:#efdefa;font-size:.9rem}.bar{height:.54rem;background:#3e2e57;border-radius:20px;overflow:hidden;flex:1}.bar div{height:100%;width:0;background:#98edc8;border-radius:20px}.scene{position:relative;margin-top:.48rem;background:#473565;border:2px solid #aa81d5;border-radius:1.1rem;overflow:hidden;box-shadow:0 10px 24px #10091d88;isolation:isolate}canvas{display:block;width:100%;height:auto;aspect-ratio:3/1.55}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(115deg,#231637a8,#231637e8);padding:.6rem;overflow:auto;text-align:center}.card{width:min(100%,29rem);padding:clamp(.6rem,3vw,1.25rem);background:#281b42ee;border:1px solid #a87cd7;border-radius:1rem;box-shadow:0 9px 28px #1a1439aa}.card h2{margin:.1rem 0;font-size:clamp(1.2rem,4vw,1.95rem)}.card p{margin:.2rem 0 .6rem;font-size:clamp(.85rem,2.6vw,1rem)}.card button{background:#ffe37e;font-weight:950}.card button+button{background:#ebd9ff;margin-left:.25rem}.stages{display:flex;justify-content:center;gap:.35rem;margin-top:.45rem}.stages button{padding:.35rem .5rem;margin:0!important;font-size:1.05rem;background:#503761;color:#fff}.stages button:disabled{opacity:.42;cursor:default}.prompt{min-height:3.3rem;display:grid;place-content:center;text-align:center;margin:0;padding:.28rem .3rem;font-size:clamp(1.04rem,4vw,1.55rem);font-weight:900}.controls{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}.controls button{min-height:64px;font-size:clamp(1.15rem,4.6vw,1.65rem);font-weight:950;box-shadow:inset 0 2px #ffffff90,0 5px #140b29}.jump{background:linear-gradient(#fff0aa,#ffbf54)}.bubble{background:linear-gradient(#c9ffed,#79e3d3)}.controls button.ready{outline:3px solid #fff4e0;outline-offset:2px;box-shadow:0 0 16px #fff3a270}.controls small{display:block;font-size:.73rem;font-weight:750}.controls button:disabled{opacity:.67;cursor:default}.foot{text-align:center;margin:.65rem 0 0;color:#e3c9f8;font-size:.83rem}@media(pointer:coarse){.controls small{display:none}}@media(max-height:500px) and (orientation:landscape){.shell{width:min(100%,44rem);padding:.35rem}.brand,h1,.foot{display:none}canvas{max-height:58svh;object-fit:contain}.prompt{min-height:1.9rem}.controls button{min-height:44px}.card{padding:.45rem}.card p{margin:.1rem 0}.stages{margin-top:.2rem}}
+
+.controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.3rem,1.5vw,.75rem)}
+.controls button{font-size:clamp(.86rem,4.2vw,1.65rem);padding:.38rem .2rem;min-height:60px}.dash{background:linear-gradient(#ffd5f5,#f197d9)}
+.controls button small{font-size:clamp(.61rem,2.4vw,.77rem)}
+#hearts{color:#ff9ac2;white-space:nowrap;letter-spacing:-.08em}
+header button[aria-pressed=false]{opacity:.56;text-decoration:line-through}header button,header select{min-height:44px}
+header select{width:auto}header div{gap:.3rem}
+#mode{max-width:7rem}
+@media(max-width:520px){header .brand{display:none}header div{width:100%;display:grid;grid-template-columns:1.55fr .68fr .68fr .72fr .86fr .94fr}header button,header select{width:100%;min-width:0;padding:.3rem .1rem;font-size:.73rem}.hud #levelLabel{font-size:.77rem}.hud .bar{min-width:20px}.hud{gap:.32rem}}
+@media(max-height:500px) and (orientation:landscape){.controls button{min-height:44px}}
+</style></head>
+<body><main class="shell" id="app">
+<header><span class="brand" id="brand">MYRA’S SPELLETJES</span><div><select id="mode" aria-label="Moeilijkheid / Difficulty"><option value="adventure">Avontuur</option><option value="easy">Makkelijk</option></select><button id="music" aria-label="Muziek / Music" aria-pressed="true" title="Muziek / Music">♫</button><button id="effects" aria-label="Geluidseffecten / Sound effects" aria-pressed="true" title="Geluidseffecten / Sound effects">🔔</button><select id="lang" aria-label="Taal / Language"><option value="nl">NL</option><option value="en">EN</option></select><button id="say" aria-label="Lees de opdracht voor">🔊 Luister</button><button id="pause" disabled>⏸ Pauze</button></div></header>
+<h1 id="gameTitle">Myra en het Flessenmonster</h1>
+<div class="hud"><span id="levelLabel">5 avonturen</span><div class="bar" id="progressBar" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress"></div></div><span id="hearts">♥ ♥ ♥ ♥</span><span id="stars">⭐ 0</span></div>
+<section class="scene" aria-label="Spelwereld"><canvas id="world" width="960" height="496" aria-hidden="true"></canvas>
+<div class="overlay" id="overlay"><div class="card"><h2 id="cardTitle"></h2><p id="cardText"></p><button id="primary"></button><button id="second" hidden></button><nav class="stages" id="stages" aria-label="Kies een vrijgespeeld level"></nav></div></div>
+</section>
+<p class="prompt" id="prompt" aria-live="polite"></p>
+<div class="controls"><button id="dash" class="dash" disabled>⚡ Sprint <small>Shift / →</small></button><button id="jump" class="jump" disabled>⬆ Spring <small>Spatie / ↑</small></button><button id="bubble" class="bubble" disabled>🫧 Bellen <small>B / X</small></button></div>
+<p class="foot" id="foot">Myra rent vanzelf. Kies de actie als de hindernis dichtbij komt.</p>
+</main><script>
+'use strict';
+const ROUTE=60000;
+const levels=[
+ {name:'De Glittersloot',monster:'Klein Flessenmonster',tag:'🌿',tone:'#63d1a1',sky:'#79d7ff',horizon:'#fce2a4',hill:'#65be91',land:'#28675b',skin:'#9af4c0',gates:['water','log','water','flower','log','boss']},
+ {name:'De Reuzenbloementuin',monster:'Groot Flessenmonster',tag:'🌸',tone:'#ff9ed2',sky:'#b6a1fc',horizon:'#ffc7d9',hill:'#c16cba',land:'#54617c',skin:'#f8a6e2',gates:['flower','log','bees','flower','water','boss']},
+ {name:'Het Zoemende Bos',monster:'Zoemmonster',tag:'🐝',tone:'#ffd568',sky:'#72cfcb',horizon:'#efdf95',hill:'#469d7e',land:'#285462',skin:'#ffe36f',gates:['bees','log','bees','water','flower','boss']},
+ {name:'De Bubbelgrot',monster:'Blacky, de vliegdraak',tag:'💎',tone:'#9ec6ff',sky:'#2d2766',horizon:'#846cc5',hill:'#514a99',land:'#29264e',skin:'#a4bdff',gates:['crystal','flower','ride','wing','bees','landing']},
+ {name:'De Maanberg',monster:'Groot Griezelmonster',tag:'🌙',tone:'#e0aeff',sky:'#332757',horizon:'#c577ad',hill:'#66477b',land:'#342c56',skin:'#dcb1ff',gates:['log','crystal','bees','water','flower','boss']}
+];
+const gates={
+ wind:{action:'dash',title:'Sprint door de wind!',icon:'⚡'},
+ drift:{action:'dash',title:'Vlieg snel door de sterren!',icon:'⚡'},
+ water:{action:'jump',title:'Spring over het water!',icon:'💧'},
+ log:{action:'jump',title:'Spring over de boomstam!',icon:'🪵'},
+ flower:{action:'bubble',title:'Blaas bellen bij de bloem!',icon:'🌸'},
+ bees:{action:'bubble',title:'Blaas bellen langs de bijtjes!',icon:'🐝'},
+ crystal:{action:'jump',title:'Spring over de kristallen!',icon:'💎'},
+ ride:{action:'jump',title:'Spring op Blacky en vlieg!',icon:'🐉'},
+ wing:{action:'jump',title:'Vlieg hoger, Blacky!',icon:'🐉'},
+ landing:{action:'bubble',title:'Blaas een bel voor Blacky!',icon:'🐉'},
+ boss:{action:'bubble',title:'Vang het monster in een zeepbel!',icon:'👾'}
+};
+const patterns=[
+ [[4,'water'],[8,'wind'],[12,'log'],[14,'water'],[19,'flower'],[24,'wind'],[29,'water'],[31,'log'],[35,'flower'],[40,'wind'],[45,'log'],[50,'flower'],[55,'boss'],[57,'boss']],
+ [[4,'wind'],[8,'flower'],[12,'log'],[14,'water'],[18,'flower'],[22,'wind'],[27,'log'],[29,'water'],[33,'bees'],[37,'wind'],[41,'flower'],[45,'log'],[47,'water'],[52,'boss'],[54,'log'],[56,'boss'],[58,'boss']],
+ [[4,'bees'],[8,'wind'],[11,'log'],[13,'water'],[17,'bees'],[21,'wind'],[25,'log'],[27,'water'],[31,'bees'],[35,'wind'],[39,'bees'],[42,'log'],[44,'water'],[49,'flower'],[52,'boss'],[54,'bees'],[56,'wind'],[58,'boss']],
+ [[4,'crystal'],[8,'wind'],[12,'flower'],[16,'crystal'],[20,'wind'],[25,'ride'],[29,'wing'],[31,'wing'],[35,'drift'],[39,'bees'],[43,'wing'],[46,'drift'],[50,'bees'],[55,'landing'],[57,'landing']],
+ [[4,'wind'],[8,'crystal'],[10,'water'],[14,'flower'],[18,'wind'],[21,'crystal'],[23,'water'],[26,'bees'],[30,'wind'],[34,'crystal'],[36,'water'],[39,'flower'],[43,'wind'],[47,'bees'],[51,'boss'],[53,'crystal'],[55,'wind'],[57,'boss'],[59,'boss']]
+].map(x=>x.map(([s,id])=>({at:s*1000,id,action:gates[id].action})));
+const totalFor=i=>patterns[i].length;
+const HEARTS=[4,4,3,3,3], WINDOWS=[1380,1270,1150,1090,1040];
+function route(level=0,mode='adventure'){
+ return {level,mode,elapsed:0,distance:0,mark:0,phase:'run',stars:0,hearts:HEARTS[level],bossHits:0,misses:0,combo:0,best:0,dashUntil:0,riding:false,age:0,last:null};
+}
+function activeEvent(r){return patterns[r.level][r.mark]||null;}
+function currentGate(r){const ev=activeEvent(r);return ev&&gates[ev.id];}
+function inReach(r){const ev=activeEvent(r);return !!ev&&ev.at-r.elapsed<=(r.mode==='easy'?1750:WINDOWS[r.level]);}
+function settle(r,ev,hit){
+ if(hit){if(ev.id==='boss'||ev.id==='landing')r.bossHits++;r.stars++;r.combo++;r.best=Math.max(r.best,r.combo);}
+ else{r.combo=0;r.misses++;r.hearts--;}
+ if(ev.id==='ride')r.riding=true;
+ r.last={id:ev.id,action:ev.action,hit,age:r.age};r.mark++;r.phase=r.hearts<=0?'failed':'run';
+}
+function advance(r, dt){
+ dt=Math.max(0,dt);
+ if(r.phase==='done'||r.phase==='failed')return;
+ r.age+=dt;
+ if(r.phase!=='run')return;
+ const prev=r.elapsed;
+ const want=Math.min(ROUTE,prev+dt);
+ const ev=activeEvent(r);
+ if(ev&&want>=ev.at+(r.mode==='easy'?700:420)){
+  const end=ev.at+(r.mode==='easy'?700:420);
+  r.elapsed=end;
+  if(r.mode==='easy')r.phase='gate';
+  else settle(r,ev,false);
+ }else r.elapsed=want;
+ const step=Math.max(0,r.elapsed-prev);
+ r.distance+=step*.15+Math.min(step,Math.max(0,r.dashUntil-prev))*.105;
+ if(r.phase==='run'&&r.elapsed>=ROUTE&&!activeEvent(r))r.phase=r.bossHits>0?'done':'failed';
+}
+function attempt(r,action){
+ if(r.phase==='done'||r.phase==='failed')return false;
+ if(action==='dash')r.dashUntil=Math.max(r.dashUntil,r.elapsed+1450);
+ const ev=activeEvent(r);
+ if(!ev||ev.action!==action||!inReach(r))return false;
+ settle(r,ev,true);return true;
+}
+if(typeof module!=='undefined')module.exports={levels,gates,route,advance,currentGate,attempt,activeEvent,inReach,patterns,totalFor,ROUTE};
+
+'use strict';
+const audio={ctx:null,music:true,sfx:true,musicBus:null,sfxBus:null,ambient:null,next:0,beat:0};
+const melody=[0,7,12,7,4,9,12,9,2,7,11,7,4,9,14,9];
+const roots=[65.41,73.42,61.74,82.41,55];
+function soundStart(){
+ const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+ try{
+  if(!audio.ctx){
+   const ctx=audio.ctx=new A();audio.musicBus=ctx.createGain();audio.sfxBus=ctx.createGain();
+   const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-17;limiter.ratio.value=8;
+   audio.musicBus.connect(limiter);audio.sfxBus.connect(limiter);limiter.connect(ctx.destination);
+   audio.musicBus.gain.value=0;audio.sfxBus.gain.value=audio.sfx?.47:0;
+   const frames=ctx.sampleRate*2,buf=ctx.createBuffer(1,frames,ctx.sampleRate);
+   const out=buf.getChannelData(0);let v=0;
+   for(let i=0;i<frames;i++){v=(v+(Math.random()*2-1)*.025)/1.025;out[i]=v*3.1;}
+   const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+   source.buffer=buf;source.loop=true;filter.type='lowpass';filter.frequency.value=600;gain.gain.value=.05;
+   source.connect(filter);filter.connect(gain);gain.connect(audio.musicBus);source.start();audio.ambient=filter;audio.next=ctx.currentTime;
+  }
+  if(audio.ctx.state==='suspended')audio.ctx.resume().catch(()=>{});
+ }catch{}
+}
+function note(bus,f,t,length,vol,shape='sine',end=f){
+ const ctx=audio.ctx;if(!ctx||ctx.state!=='running')return;
+ const osc=ctx.createOscillator(),g=ctx.createGain();osc.type=shape;osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(Math.max(15,end),t+length*.84);
+ g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.035,length*.2));g.gain.exponentialRampToValueAtTime(.0001,t+length);
+ osc.connect(g);g.connect(bus);osc.start(t);osc.stop(t+length+.01);
+}
+function soundMix(run){
+ const ctx=audio.ctx;if(!ctx)return;
+ audio.musicBus.gain.setTargetAtTime(audio.music&&run?.24:0,ctx.currentTime,.07);
+ audio.sfxBus.gain.setTargetAtTime(audio.sfx?.47:0,ctx.currentTime,.035);
+ if(audio.ambient)audio.ambient.frequency.setTargetAtTime([870,650,510,330,490][r.level],ctx.currentTime,.1);
+}
+function musicTick(){
+ const ctx=audio.ctx;if(!ctx||ctx.state!=='running'||!audio.music)return;
+ const now=ctx.currentTime, root=roots[r.level];
+ if(audio.next<now-.17)audio.next=now+.015;
+ const interval=[.46,.43,.42,.49,.39][r.level];
+ while(audio.next<now+.17){
+  const i=audio.beat++%16,t=audio.next,mel=root*4*2**(melody[i]/12);
+  note(audio.musicBus,mel,t,.38,.20,'sine');
+  if(i%4===0)note(audio.musicBus,root*(i===8?1.5:1),t,.7,.24,'triangle');
+  if(i%4===2)note(audio.musicBus,mel*2,t,.22,.038,'sine');
+  audio.next+=interval;
+ }
+}
+function sfx(name){
+ const ctx=audio.ctx;if(!ctx||ctx.state!=='running'||!audio.sfx)return;
+ const t=ctx.currentTime;
+ if(name==='jump')note(audio.sfxBus,260,t,.26,.23,'sine',630);
+ if(name==='dash'){note(audio.sfxBus,140,t,.42,.19,'triangle',390);note(audio.sfxBus,279,t+.035,.27,.11,'sine',780);}
+ if(name==='bubble'){note(audio.sfxBus,540,t,.23,.19,'sine',790);note(audio.sfxBus,870,t+.09,.15,.13,'sine',510);}
+ if(name==='hit'||name==='finish'){for(let i=0;i<(name==='finish'?5:3);i++)note(audio.sfxBus,[392,494,587,784,988][i],t+i*.085,.23,.15);}
+ if(name==='miss')note(audio.sfxBus,260,t,.21,.08,'sine',180);
+ if(name==='ride'){note(audio.sfxBus,180,t,.47,.13,'triangle',280);note(audio.sfxBus,550,t+.12,.35,.10,'sine',690);}
+}
+
+</script><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('world'), c=cv.getContext('2d'), W=cv.width,H=cv.height,G=392;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SAVE='myra-fles-runner-v2';
+let unlocked=0;
+try{unlocked=Math.min(5,Math.max(0,Number(localStorage.getItem(SAVE))||0));}catch{}
+let mode='adventure',r=route(), playing=false, paused=false, last=0, clock=0, fx=null, projectiles=[],shown=-1,hint='',nextAction=null,lastShown=null;
+const rnd=n=>{const x=Math.sin(n*387.19+190)*43758.5453;return x-Math.floor(x);};
+function oval(x,y,rx,ry,col){c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);c.fillStyle=col;c.fill();}
+function path(points,col){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col;c.fill();}
+function line(points,col,w){c.beginPath();points.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke();}
+function box(x,y,w,h,rr,col){c.beginPath();c.roundRect(x,y,w,h,rr);c.fillStyle=col;c.fill();}
+function star(x,y,r,col){const coords=[];for(let i=0;i<10;i++){let a=i*Math.PI/5-Math.PI/2,sz=i%2?r*.42:r;coords.push([x+Math.cos(a)*sz,y+Math.sin(a)*sz]);}path(coords,col);}
+function gradient(y0,y1,stops){const g=c.createLinearGradient(0,y0,0,y1);stops.forEach(([p,col])=>g.addColorStop(p,col));return g;}
+function landscape(l,d,t,index){
+ c.fillStyle=gradient(0,H,[[0,l.sky],[.84,l.horizon]]);c.fillRect(0,0,W,H);
+ oval(770,105,95,95,'#fff0c428');oval(770,105,77,77,'#fff0c443');oval(770,105,55,55,index===4?'#ffe9e8':'#fff1c8');
+ if(index>=3){for(let i=0;i<28;i++)star((i*71)%W,25+rnd(i+1)*182,2+rnd(i)*4,'#fff1d2');}
+ for(let i=0;i<7;i++){const x=((i*180-d*.18+W*100)%(W+180))-80,y=70+rnd(i)*95;oval(x,y,55,12,'#fff5ff58');oval(x+11,y-7,35,16,'#fff5ff66');}
+ c.beginPath();c.moveTo(0,H);
+ for(let x=0;x<=W;x+=8)c.lineTo(x,275+48*Math.sin((x+d*.37)/160)+27*Math.sin((x+d*.37)/70));
+ c.lineTo(W,H);c.fillStyle=l.hill;c.fill();
+ for(let i=-1;i<12;i++){
+  const n=Math.floor(d*.67/108)+i,x=i*108-d*.67%108,y=331+rnd(n)*44;
+  if(index===3){path([[x-28,y],[x,y-72-rnd(n)*24],[x+19,y-46],[x+36,y]],'#9789d288');path([[x,y-72-rnd(n)*24],[x+19,y-46],[x+36,y],[x+6,y]],'#c5aff098');}
+  else {oval(x,y,67,44,l.land+'88');oval(x+36,y+12,49,32,l.land+'99');}
+ }
+ c.fillStyle=gradient(G-13,H,[[0,l.tone],[.11,l.land],[1,'#241e3b']]);c.fillRect(0,G-8,W,H-G+8);
+ line([[0,G-6],[W,G-6]],l.tone,4);
+ for(let i=-1;i<15;i++){
+  const n=Math.floor(d/74)+i,x=i*74-d%74,y=410+rnd(n)*48;
+  box(x,y,14+rnd(n+1)*72,4,2,'#f8e6ff25');
+  if(i%2!==0)star(x+11,G-17,3,'#fff5b480');
+ }
+ if(r.riding){
+  c.fillStyle=gradient(G-8,H,[[0,'#7ae8f0'],[.22,'#328eb9'],[1,'#253a77']]);c.fillRect(0,G-8,W,H-G+8);
+  for(let i=0;i<12;i++){const x=(i*111-d*.7%111)-40,y=410+rnd(i)*65;line([[x,y],[x+42,y],[x+52,y-4]],'#b2fcf397',3);}
+ }
+}
+function girl(x,y,t,air=false){
+ c.save();c.translate(x,y);
+ const motion=playing&&!paused&&r.phase==='run'&&!reduced&&!air?Math.sin(t*15)*10:0;
+ const hero=gradient(-88,7,[[0,'#ffb9e8'],[1,'#de49a6']]);
+ if(!air)oval(0,5,39,9,'#171a3550');
+ line([[-9,-22],[-13+motion,-7],[-13+motion,0]],'#a45663',10);line([[9,-21],[13-motion,-8],[13-motion,0]],'#b06168',10);
+ box(-23+motion,-5,19,10,5,'#fff0ac');box(7-motion,-5,20,10,5,'#fff0ac');
+ oval(-20,-79,19,17,'#503458');oval(-27,-62,14,22,'#503458');
+ box(-19,-56,37,35,14,hero);path([[-16,-37],[-20,-19],[21,-19],[13,-41]],hero);star(2,-37,7,'#fff0a5');
+ oval(1,-73,19,20,'#d89572');oval(15,-71,7,8,'#e6a180');path([[-19,-73],[-20,-88],[-10,-95],[9,-93],[21,-84],[11,-81],[2,-84],[-10,-75]],'#503458');
+ oval(10,-72,2.4,3.3,'#30243c');oval(13,-63,4,2,'#d16f78');line([[4,-62],[8,-60],[11,-61]],'#773f58',1.8);
+ path([[-20,-81],[-33,-88],[-31,-76],[-34,-71],[-20,-74]],'#f997cd');oval(-20,-77,4,4,'#ffe9ac');
+ line([[11,-49],[25,-45],[36,-52]],'#d89572',8);line([[34,-55],[48,-69]],'#fff2ad',5);star(49,-70,9,'#fff0a6');
+ c.restore();
+}
+function dragon(x,y,t){
+ c.save();c.translate(x,y);let wing=reduced?0:Math.sin(t*7)*23;
+ line([[-7,-1],[-46,1],[-68,-13],[-81,-17]],'#393052',11);
+ path([[-25,-10],[-45,-64+wing],[0,-39+wing],[21,-51+wing],[28,-11]],'#49376d');
+ path([[-20,-11],[-33,-48+wing],[-2,-31+wing],[18,-36+wing],[22,-11]],'#b989ce');
+ oval(0,1,39,19,'#443562');oval(8,7,31,9,'#b389c7');oval(31,-13,27,19,'#483663');oval(48,-6,19,12,'#5d4974');
+ path([[19,-24],[10,-49],[29,-28]],'#f3c7ef');path([[33,-27],[29,-48],[46,-27]],'#f3c7ef');
+ oval(36,-18,8,10,'#fff6d8');oval(39,-18,3.5,5,'#45345c');oval(55,-9,2,2,'#29223b');line([[49,0],[56,1],[59,-1]],'#2c2445',2);
+ c.restore();
+}
+function monster(x,y,l,t,lv){
+ c.save();c.translate(x,y);const scale=.72+lv*.15;c.scale(scale,scale);
+ if(!reduced)c.rotate(Math.sin(t*3)*.035);
+ oval(0,3,56,11,'#21193469');line([[-23,-24],[-27,1]],l.skin,12);line([[24,-22],[33,-1]],l.skin,12);box(23,-7,31,14,6,'#ff80bd');box(45,-1,12,8,4,'#fff4cd');
+ const body=gradient(-135,-15,[[0,'#fff5fc'],[.32,l.skin],[1,l.tone]]);
+ line([[-39,-61],[-68,-77],[-74,-65]],l.skin,17);line([[41,-64],[66,-78],[76,-68]],l.skin,17);
+ box(-48,-98,96,79,22,body);box(-25,-126,50,59,12,body);box(-31,-134,62,18,6,'#9b69cf');box(-32,-130,59,4,2,'#fff0f89c');
+ if(lv>=2){path([[-35,-100],[-57,-130],[-15,-108]],'#ffdd94');path([[39,-99],[58,-132],[17,-108]],'#ffdd94');}
+ if(lv===2){oval(-36,-74,37,17,'#e6f3ff88');oval(36,-75,37,17,'#e6f3ff88');box(-41,-49,82,9,4,'#9d6683');}
+ oval(-20,-75,17,20,'#fffdfa');oval(19,-81,20,23,'#fffdfa');oval(-16,-71,6,8,'#292343');oval(23,-85,7,9,'#292343');oval(-14,-74,2,2,'#fff');oval(25,-88,2,2,'#fff');line([[-13,-46],[0,-40],[13,-49]],'#332748',4);oval(-30,-55,8,3,'#f49ac4');oval(34,-58,7,3,'#f49ac4');
+ if(lv===4)star(0,-110,11,'#ffe991');
+ c.restore();
+}
+function shine(x,y,radius){
+ const g=c.createRadialGradient(x-radius*.3,y-radius*.4,2,x,y,radius);
+ g.addColorStop(0,'#f4fcffef');g.addColorStop(.38,'#caf8ff5b');g.addColorStop(1,'#83ecff30');
+ oval(x,y,radius,radius,g);c.beginPath();c.arc(x,y,radius,0,Math.PI*2);c.strokeStyle='#e2ffffd8';c.lineWidth=2.5;c.stroke();
+ oval(x-radius*.31,y-radius*.4,radius*.19,radius*.10,'#fff');
+}
+function obstacle(type,x,t,l){
+ const y=G;
+ if(type==='wind'||type==='drift'){for(let i=0;i<3;i++){const y0=y-60-i*24-(type==='drift'?65:0);line([[x-50,y0],[x-10,y0],[x+5,y0-7],[x+43-i*6,y0-7]],i%2?'#fff5b6':'#fbe5ff',4);star(x+52-i*17,y0-7,8,'#fff0a3');}return;}
+ if(type==='water'||type==='ride'){path([[x-75,y-8],[x+67,y-8],[x+85,y+39],[x-85,y+39]],'#5ad1e8');line([[x-57,y+4],[x-25,y+4],[x-11,y]],'#e4fff5',3);line([[x,y+20],[x+52,y+20],[x+62,y+16]],'#e4fff5',3);if(type==='ride')dragon(x+62,y-110,t);return;}
+ if(type==='log'){box(x-50,y-35,100,35,16,'#aa634f');box(x-48,y-35,78,9,4,'#e29a68');oval(x+31,y-17,17,17,'#f5ba88');oval(x+31,y-17,8,8,'#c08462');line([[x-38,y-17],[x+1,y-17]],'#804855',3);return;}
+ if(type==='crystal'||type==='wing'){for(let i=0;i<3;i++){let xx=x+i*28-31, top=y-(65-Math.abs(i-1)*21);path([[xx-17,y],[xx-18,top+18],[xx,top],[xx+16,top+15],[xx+20,y]],'#b1a3ff');path([[xx,top],[xx+16,top+15],[xx+20,y],[xx+3,y]],'#7068db');line([[xx-14,top+18],[xx,top+3]],'#ebdbff',2);}return;}
+ if(type==='flower'){const fy=y-112;line([[x+2,y],[x+16,y-47],[x,fy]],'#74d7a2',12);oval(x+23,y-34,28,12,'#83dba6');for(let i=0;i<7;i++){const a=i*Math.PI*2/7;oval(x+Math.cos(a)*29,fy+Math.sin(a)*29,22,22,'#ff9bce');}oval(x,fy,26,26,'#ffe182');oval(x-6,fy,2.3,3.5,'#664172');oval(x+7,fy,2.3,3.5,'#664172');return;}
+ if(type==='bees'){for(let i=0;i<3;i++){const xx=x+i*33-31,yy=y-100+i*9+Math.sin(t*4+i)*9;oval(xx-8,yy-9,11,8,'#fff9ecbb');oval(xx+7,yy-9,11,8,'#fff9ecbb');oval(xx,yy,15,10,'#ffd56d');line([[xx,yy-7],[xx,yy+7]],'#664561',5);oval(xx+8,yy-1,2,2,'#513654');}return;}
+ if(type==='landing'){for(let i=0;i<3;i++)shine(x+i*29-22,y-112-i*17,12+i*4);return;}
+ monster(x,y,l,t,r.level);
+}
+function draw(){
+ const l=levels[r.level],t=reduced?0:clock/1000,d=reduced?r.elapsed*.024:r.distance;
+ landscape(l,d,t,r.level);
+ const next=activeEvent(r);
+ const events=patterns[r.level];
+ const bossRange=events.findIndex(e=>e.id==='boss');
+ if(bossRange>=0&&r.elapsed>events[bossRange].at-4200&&r.phase!=='failed'){
+  const pos=790+Math.sin(t*2.7)*25;monster(pos,G,l,t,r.level);
+  const target=events.filter(e=>e.id==='boss').length;
+  for(let i=0;i<target;i++)star(754+i*27,82,9,i<r.bossHits?'#ffe177':'#6e547e');
+ }
+ for(let i=r.mark;i<Math.min(r.mark+3,events.length);i++){
+  const ev=events[i],eta=ev.at-r.elapsed;if(eta>4550)break;
+  const x=ev.id==='boss'?790:Math.max(207,252+eta*.158);
+  if(ev.id!=='boss')obstacle(ev.id,x,t,l);
+  if(i===r.mark){
+   const f=reduced?0:Math.sin(t*5)*5; const icon={jump:'↑',dash:'⚡',bubble:'🫧'}[ev.action];
+   const xx=Math.min(W-67,Math.max(75,ev.id==='boss'?790:x));
+   box(xx-34,42+f,68,42,18,inReach(r)?'#fff1ab':'#24173de8');
+   c.textAlign='center';c.font='900 25px system-ui';c.fillStyle=inReach(r)?'#24173d':'#fff4c9';
+   c.fillText(icon,xx,72+f);c.textAlign='left';
+  }
+ }
+ const p=fx?Math.min(1,(clock-fx.start)/fx.duration):1;
+ const active=fx&&p<1, sprint=r.elapsed<r.dashUntil&&r.phase==='run';
+ let y=G-4;
+ const riding=r.riding;
+ if(riding)y-=82+Math.sin(t*3)*14;
+ const jump=active&&fx.action==='jump'&&!reduced?Math.sin(p*Math.PI)*93:0;
+ const runOffset=r.phase==='run'&&!reduced?Math.sin(t*(sprint?21:14))*3:0;
+ const dx=sprint&&!reduced?23:0;
+ if(sprint&&!reduced){for(let i=0;i<6;i++)line([[42+i*16-(t*125%30),y-23-i*7],[82+i*16-(t*125%30),y-23-i*7]],'#ffeea9aa',3);}
+ if(riding)dragon(185+dx,y-jump,t);
+ girl(185+dx,y-jump+runOffset-(riding?23:0),t,riding||jump>0);
+ for(const pr of projectiles){
+  const age=(clock-pr.start)/pr.duration, xx=232+age*pr.dx, yy=pr.y-(Math.sin(age*Math.PI)*22+age*25);
+  shine(xx,yy,13+age*12);if(!reduced){shine(xx-26,yy+11,7);shine(xx-44,yy+4,4);}
+ }
+ if(r.last?.hit&&clock-r.last.age<500&&!reduced){
+  let q=(clock-r.last.age)/500, xx=r.last.id==='boss'?790:275;
+  for(let i=0;i<9;i++){let a=i*Math.PI*2/9;star(xx+Math.cos(a)*(10+q*65),G-62+Math.sin(a)*(10+q*65),2+(1-q)*9,'#ffe899');}
+ }
+}
+const english={
+ 'MYRA’S SPELLETJES':'MYRA’S GAMES',
+ 'Myra en het Flessenmonster':'Myra and the Bottle Monster',
+ 'Myra rent vanzelf. Kies de actie als de hindernis dichtbij komt.':'Myra runs on her own. Use a button when an obstacle gets close.',
+ 'Sprint door de wind!':'Dash through the wind!','Vlieg snel door de sterren!':'Dash through the stars!',
+ 'Kies Sprint, Spring of Bellen zodra de hindernis dichtbij komt.':'Use Dash, Jump or Bubbles when the obstacle gets close.',
+ 'Een hartje kwijt. Probeer de volgende!':'Lost a heart. Try the next one!',
+ 'Probeer deze wereld opnieuw':'Try this world again','Geen hartjes meer. Je begint deze wereld opnieuw.':'Out of hearts. Start this world again.',
+ 'Het monster is nog niet gevangen. Probeer het nog een keer!':'The monster got away. Try again!',
+ 'Opnieuw':'Retry','Goed geraakt!':'Nice hit!','Tijd voor het laatste monster!':'Here comes the boss!',
+ 'Vijf werelden, vijf uitdagingen. Sprint, spring en blaas bellen!':'Five worlds. Dash, jump and blow bubbles!',
+ 'Pak je volgende uitdaging!':'Get ready for the next challenge!',
+ 'Wereld uitgespeeld!':'World complete!','Rustig oefenen':'Easy practice',
+
+ 'De Glittersloot':'Glitter Creek','De Reuzenbloementuin':'Giant Flower Garden','Het Zoemende Bos':'Buzzing Woods','De Bubbelgrot':'Bubble Cave','De Maanberg':'Moon Mountain',
+ 'Spring over het water!':'Jump over the water!','Spring over de boomstam!':'Jump over the log!','Blaas bellen bij de bloem!':'Blow bubbles by the flower!',
+ 'Blaas bellen langs de bijtjes!':'Blow bubbles past the bees!','Spring over de kristallen!':'Jump over the crystals!',
+ 'Spring op Blacky en vlieg!':'Jump onto Blacky and fly!','Vlieg hoger, Blacky!':'Fly higher, Blacky!','Blaas een bel voor Blacky!':'Blow a bubble for Blacky!',
+ 'Vang het monster in een zeepbel!':'Catch the monster in a bubble!',
+ 'Klaar voor avontuur?':'Ready for an adventure?',
+ 'Verder spelen':'Keep playing','Start!':'Start!','Tik op Start of kies een wereld.':'Tap Start or choose a world.',
+ 'Daar gaat Myra!':'Here goes Myra!','Even pauze':'Taking a break','Het avontuur wacht op je.':'The adventure can wait.','Verder':'Keep going','Werelden':'Worlds',
+ 'Bijna! Tik op Vlieg hoger.':'Almost! Tap Fly higher.','Bijna! Tik op Spring.':'Almost! Tap Jump.','Bijna! Tik op Bellen.':'Almost! Tap Bubbles.',
+ 'Hoera! Myra vliegt op Blacky.':'Hooray! Myra is riding Blacky.','Goed gedaan!':'Well done!',
+ 'Hoera, Myra! Alle werelden zijn gehaald!':'Hooray, Myra! You finished all five worlds!','Alle zes sterren gevonden!':'You found all six stars!',
+ 'Hoera, Myra!':'Hooray, Myra!','Wereld uitgespeeld!':'World complete!','Je bent langs alle monsters gekomen. Blacky zwaait je uit!':'You made it past every monster. Blacky waves goodbye!',
+ 'Volgende wereld is klaar om te spelen.':'The next world is ready to play.','Opnieuw spelen':'Play again','Volgende wereld':'Next world','Blacky vliegt verder!':'Blacky flies on!','Myra rent verder!':'Myra runs on!'
+};
+let lang='nl', overlayCopy=null;
+try{if(localStorage.getItem('myra-lang')==='en')lang='en';if(localStorage.getItem('myra-run-mode')==='easy')mode='easy';audio.music=localStorage.getItem('myra-run-music')!=='off';audio.sfx=localStorage.getItem('myra-run-sfx')!=='off';}catch{}
+const tr=text=>lang==='en'?(english[text]||text):text;
+function showCardCopy(){
+ if(!overlayCopy)return;
+ const [title,text,label,alt]=overlayCopy;
+ $('cardTitle').textContent=tr(title);
+ $('cardText').textContent=tr(text);
+ $('primary').textContent=tr(label);$('second').textContent=alt?tr(alt):'';
+}
+function localize(){
+ document.documentElement.lang=lang;
+ $('lang').value=lang;
+ $('mode').value=mode;
+ $('mode').options[0].textContent=lang==='en'?'Adventure':'Avontuur';
+ $('mode').options[1].textContent=lang==='en'?'Easy':'Makkelijk';
+ $('dash').firstChild.nodeValue=lang==='en'?'⚡ Dash ':'⚡ Sprint ';
+ $('music').setAttribute('aria-pressed',String(audio.music));
+ $('effects').setAttribute('aria-pressed',String(audio.sfx));
+ $('music').title=lang==='en'?'Toggle music':'Muziek aan of uit';
+ $('effects').title=lang==='en'?'Toggle effects':'Geluidseffecten aan of uit';
+
+ for(const [id,key] of [['brand','MYRA’S SPELLETJES'],['gameTitle','Myra en het Flessenmonster'],['foot','Myra rent vanzelf. Kies de actie als de hindernis dichtbij komt.']])$(id).textContent=tr(key);
+ document.title=tr('Myra en het Flessenmonster');
+ $('say').textContent=lang==='en'?'🔊 Listen':'🔊 Luister';
+ $('say').setAttribute('aria-label',lang==='en'?'Read the instruction aloud':'Lees de opdracht voor');
+ $('pause').textContent=lang==='en'?'⏸ Pause':'⏸ Pauze';
+ $('stages').setAttribute('aria-label',lang==='en'?'Choose an unlocked world':'Kies een vrijgespeeld level');
+ $('progressBar').setAttribute('aria-label',lang==='en'?'Progress':'Voortgang');
+ $('bubble').firstChild.nodeValue=lang==='en'?'🫧 Bubbles ':'🫧 Bellen ';
+ $('jump').querySelector('small').textContent=lang==='en'?'Space / ↑':'Spatie / ↑';
+ $('prompt').textContent=tr(hint);
+ if(!$('overlay').hidden){showCardCopy();if(!$('stages').hidden)listLevels();}
+ sync();
+}
+function voice(){
+ if(!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(tr(hint));u.lang=lang==='en'?'en-GB':'nl-NL';u.rate=.88;speechSynthesis.speak(u);
+}
+function listLevels(){
+ const list=$('stages');list.replaceChildren();
+ levels.forEach((l,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=l.tag;
+  b.setAttribute('aria-label',(i+1)+'. '+tr(l.name)+(i>unlocked?(lang==='en'?' (locked)':' (op slot)'):''));
+  b.title=tr(l.name);b.disabled=i>unlocked;b.onclick=()=>begin(i);list.append(b);
+ });
+}
+function card(title,text,label,fn,alt,altFn,map=false){
+ $('overlay').hidden=false;overlayCopy=[title,text,label,alt];showCardCopy();
+ $('primary').onclick=fn;
+ $('second').hidden=!alt;$('second').onclick=altFn||null;
+ $('stages').hidden=!map;if(map)listLevels();
+}
+function menu(){
+ playing=false;paused=false;r=route(Math.min(unlocked,4),mode);fx=null;projectiles=[];soundMix(false);
+ const resume=unlocked>0&&unlocked<5;
+ card('Klaar voor avontuur?','Vijf werelden, vijf uitdagingen. Sprint, spring en blaas bellen!',
+  resume?'Verder spelen':'Start!',()=>begin(resume?unlocked:0),null,null,true);
+ setHint('Tik op Start of kies een wereld.');sync();
+}
+function begin(i){
+ soundStart();r=route(i,mode);playing=true;paused=false;last=0;clock=0;fx=null;shown=-1;lastShown=null;projectiles=[];audio.beat=0;soundMix(true);
+ $('overlay').hidden=true;setHint('Daar gaat Myra!');sync();
+}
+function setHint(value){if(value!==hint){hint=value;$('prompt').textContent=tr(value);}}
+function sync(){
+ const l=levels[r.level], g=currentGate(r), isGate=playing&&!paused&&inReach(r)&&!!g;
+ $('levelLabel').textContent=(r.level+1)+'/5 '+tr(l.name);
+ $('stars').textContent='⭐ '+r.stars+'/'+totalFor(r.level);
+ $('hearts').textContent=r.mode==='easy'?'♡':('♥'.repeat(Math.max(0,r.hearts)));
+ $('hearts').setAttribute('aria-label',(lang==='en'?'Hearts: ':'Hartjes: ')+(r.mode==='easy'?'∞':r.hearts));
+ $('dash').classList.toggle('ready',isGate&&g.action==='dash');
+ const pct=Math.min(100,Math.floor(r.elapsed/ROUTE*100));
+ $('progress').style.width=pct+'%';
+ $('progressBar').setAttribute('aria-valuenow',String(pct));
+ $('jump').classList.toggle('ready',isGate&&g.action==='jump');
+ $('bubble').classList.toggle('ready',isGate&&g.action==='bubble');
+ $('dash').disabled=$('jump').disabled=$('bubble').disabled=!playing||paused;
+ $('pause').disabled=!playing||paused;
+ const fly=r.riding;
+ const label=lang==='en'?(fly?'↑ Fly higher ':'↑ Jump '):(fly?'↑ Vlieg hoger ':'↑ Spring ');
+ if($('jump').firstChild.nodeValue!==label)$('jump').firstChild.nodeValue=label;
+}
+function togglePause(){
+ if(!playing)return;
+ if(paused){paused=false;last=0;$('overlay').hidden=true;soundStart();soundMix(true);sync();return;}
+ paused=true;soundMix(false);
+ card('Even pauze','Het avontuur wacht op je.','Verder',togglePause,'Werelden',menu);
+ sync();
+}
+function action(k){
+ if(!playing||paused)return;
+ soundStart();
+ const ev=activeEvent(r),valid=attempt(r,k);
+ if(k==='jump')fx={action:k,start:clock,duration:640};
+ if(k==='bubble'){
+  const pr={start:clock,duration:valid?750:590,dx:valid&&ev.id==='boss'?556:440,y:r.riding?G-166:G-75};
+  projectiles.push(pr);if(projectiles.length>9)projectiles.shift();
+ }
+ sfx(k);
+ if(valid){sfx(ev.id==='ride'?'ride':'hit');setHint(ev.id==='ride'?'Hoera! Myra vliegt op Blacky.':'Goed geraakt!');}
+ else if(r.phase==='gate'){setHint(currentGate(r).title);}
+ sync();
+}
+function finish(){
+ playing=false;soundMix(false);
+ const failed=r.phase==='failed', lastStage=r.level===4;
+ if(failed){
+  const why=r.hearts?'Het monster is nog niet gevangen. Probeer het nog een keer!':'Geen hartjes meer. Je begint deze wereld opnieuw.';
+  setHint(why);card('Probeer deze wereld opnieuw',why,'Opnieuw',()=>begin(r.level),'Werelden',menu);
+ } else{
+  sfx('finish');unlocked=Math.max(unlocked,r.level+1);
+  try{localStorage.setItem(SAVE,String(unlocked));}catch{}
+  setHint(lastStage?'Hoera, Myra! Alle werelden zijn gehaald!':'Goed gedaan!');
+  card(lastStage?'Hoera, Myra!':'Wereld uitgespeeld!',lastStage?'Je bent langs alle monsters gekomen. Blacky zwaait je uit!':'Volgende wereld is klaar om te spelen.',
+  lastStage?'Opnieuw spelen':'Volgende wereld',()=>lastStage?begin(0):begin(r.level+1),'Werelden',menu);
+ }
+ sync();
+}
+function loop(ts){
+ const dt=last?Math.min(ts-last,100):0;last=ts;
+ if(playing&&!paused&&!document.hidden){
+  clock+=dt;advance(r,dt);musicTick();
+  projectiles=projectiles.filter(pr=>clock-pr.start<pr.duration);
+  if(r.last&&r.last!==lastShown){
+   lastShown=r.last;
+   if(!r.last.hit){sfx('miss');setHint('Een hartje kwijt. Probeer de volgende!');}
+  }
+  if(r.phase==='done'||r.phase==='failed')finish();
+  else{
+   const ev=activeEvent(r), isReady=inReach(r);
+   if(isReady&&shown!==r.mark){shown=r.mark;setHint(currentGate(r).title);}
+   if(!isReady&&ev&&ev.at-r.elapsed<3400&&ev.at-r.elapsed>1850){setHint(currentGate(r).title);}
+   if(!isReady&&(!ev||ev.at-r.elapsed>=3400)&&(!r.last||r.age-r.last.age>900))setHint(r.riding?'Blacky vliegt verder!':'Myra rent verder!');
+   const pc=Math.min(100,Math.floor(r.elapsed/ROUTE*100));
+   const signature=r.mark+':'+r.phase+':'+isReady;
+   if($('progress').style.width!==pc+'%'||nextAction!==signature){nextAction=signature;sync();}
+  }
+ }
+ if(!document.hidden)draw();
+ requestAnimationFrame(loop);
+}
+for(const k of ['jump','dash','bubble'])$(k).onclick=()=>action(k);
+$('pause').onclick=togglePause;$('say').onclick=voice;
+for(const [id,key] of [['music','music'],['effects','sfx']])$(id).onclick=()=>{
+ soundStart();audio[key]=!audio[key];$(id).setAttribute('aria-pressed',String(audio[key]));
+ try{localStorage.setItem('myra-run-'+key,audio[key]?'on':'off');}catch{}
+ soundMix(playing&&!paused&&!document.hidden);
+};
+$('mode').onchange=()=>{
+ mode=$('mode').value;try{localStorage.setItem('myra-run-mode',mode);}catch{}
+ if(playing){r.mode=mode;if(r.phase==='gate'&&mode==='adventure')r.phase='run';sync();}
+ else if($('stages').hidden){r.mode=mode;sync();}
+ else menu();
+};
+if(!('speechSynthesis' in window))$('say').hidden=true;
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.code==='Escape'){e.preventDefault();togglePause();return;}
+ if(e.target.closest?.('select,input,textarea'))return;
+ if(!playing&&!$('overlay').hidden&&e.code==='Enter'&&!e.target.closest?.('button')){e.preventDefault();$('primary').click();return;}
+ const k=['Space','ArrowUp','KeyW','KeyZ'].includes(e.code)?'jump':['ArrowRight','ShiftLeft','ShiftRight','KeyD'].includes(e.code)?'dash':['KeyB','KeyX'].includes(e.code)?'bubble':null;
+ if(playing&&!paused&&k){e.preventDefault();action(k);}
+});
+document.addEventListener('visibilitychange',()=>{last=0;soundMix(playing&&!paused&&!document.hidden);});
+$('lang').onchange=()=>{lang=$('lang').value;try{localStorage.setItem('myra-lang',lang);}catch{}if('speechSynthesis' in window)speechSynthesis.cancel();localize();};
+menu();localize();requestAnimationFrame(loop);
+
+</script></body></html>

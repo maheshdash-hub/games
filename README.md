@@ -8,8 +8,10 @@ A fully static site with zero build step. The home page shows game tiles; each g
 mygames/
 ├── index.html                 → arcade home (game tiles)
 ├── games/
-│   └── robo-chomp/
-│       └── index.html         → Robo Chomp! (15 levels · 3 worlds)
+│   ├── robo-chomp/
+│   │   └── index.html         → Robo Chomp! (15 levels · 3 worlds)
+│   └── myra-flessenmonster/
+│       └── index.html         → Myra en het Flessenmonster (5 adventures)
 ├── vercel.json                → clean URLs
 └── README.md
 ```
